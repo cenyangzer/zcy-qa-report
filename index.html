@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="张晨阳 · 软件测试工程师 · 项目职能与职业发展规划">
+<title>张晨阳 · 软件测试工程师｜项目职能与职业发展规划</title>
+<style>
+/* ============================================================
+   1. 设计变量与基础重置
+   ============================================================ */
+:root{
+  --primary:#1677FF;
+  --primary-deep:#0958D9;
+  --primary-light:#4096FF;
+  --primary-050:#EAF3FF;
+  --primary-100:#D6E8FF;
+  --primary-200:#B7D6FF;
+  --bg:#F0F2F5;
+  --card:#FFFFFF;
+  --text:#1F2937;
+  --text-2:#64748B;
+  --text-3:#94A3B8;
+  --line:#E5E7EB;
+  --line-soft:#E9EEF5;
+  --navy-900:#04173F;
+  --navy-800:#062561;
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:10px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 2px 6px rgba(15,23,42,.04);
+  --shadow-md:0 14px 34px -16px rgba(9,88,217,.28),0 3px 10px rgba(15,23,42,.05);
+  --shadow-lg:0 30px 70px -30px rgba(4,23,63,.55);
+  --container:1240px;
+  --topbar-h:64px;
+  --font:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar-h) + 14px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button{font-family:inherit}
+svg.ico{width:24px;height:24px;display:block;flex-shrink:0}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 28px}
+::selection{background:rgba(22,119,255,.18)}
+
+/* 滚动渐入（仅在 JS 可用时启用，无 JS 时内容默认完整可见） */
+html.js [data-reveal]{
+  opacity:0;
+  translate:0 22px;
+  transition:opacity .7s ease, translate .75s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--d,0ms);
+}
+html.js [data-reveal].is-visible{opacity:1;translate:0 0}
+/* 未启用 JS 时隐藏依赖脚本的控件，核心汇报内容保持完整可读 */
+html:not(.js) .top-actions,
+html:not(.js) .back-top,
+html:not(.js) .present-dock,
+html:not(.js) .sec-hint{display:none}
+
+/* ============================================================
+   2. 顶部导航栏
+   ============================================================ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:var(--topbar-h);
+  background:rgba(255,255,255,.9);
+  backdrop-filter:saturate(1.4) blur(14px);
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid rgba(226,232,240,.9);
+  transition:transform .4s ease, opacity .35s ease;
+}
+.topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#1677FF,#0958D9);
+  box-shadow:0 8px 16px -8px rgba(22,119,255,.8);
+}
+.brand-mark svg{width:19px;height:19px}
+.brand-text{display:flex;flex-direction:column;line-height:1.3}
+.brand-text b{font-size:14.5px;font-weight:700;letter-spacing:.02em;color:#0F172A}
+.brand-text small{font-size:11.5px;color:var(--text-2);letter-spacing:.04em}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{
+  position:relative;padding:9px 11px;border-radius:8px;
+  font-size:13.5px;font-weight:500;color:var(--text-2);text-decoration:none;white-space:nowrap;
+  transition:color .2s ease, background .2s ease;
+}
+.nav a:hover{color:var(--primary-deep);background:#F3F8FF}
+.nav a.is-active{color:var(--primary-deep);font-weight:700}
+.nav a.is-active::after{
+  content:"";position:absolute;left:11px;right:11px;bottom:-2px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#1677FF,#4096FF);
+}
+.top-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:38px;padding:0 15px;border-radius:10px;border:1px solid transparent;
+  font-size:13.5px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease, background .2s ease, filter .2s ease;
+}
+.btn svg{width:16px;height:16px}
+.btn-primary{
+  color:#fff;background:linear-gradient(135deg,#1677FF,#0958D9);
+  box-shadow:0 8px 18px -8px rgba(22,119,255,.75);
+}
+.btn-primary:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-ghost{color:#334155;background:#fff;border-color:var(--line)}
+.btn-ghost:hover{color:var(--primary-deep);border-color:var(--primary-light);background:#F7FAFF}
+
+/* ============================================================
+   3. 封面 Hero
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  padding:calc(var(--topbar-h) + 82px) 0 78px;
+  background:linear-gradient(128deg,#04173F 0%,#062561 34%,#0A46B8 72%,#1677FF 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 90% at 38% 30%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(ellipse 85% 90% at 38% 30%,#000 0%,transparent 78%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 82% 24%,rgba(64,150,255,.42) 0%,transparent 46%),
+    radial-gradient(circle at 8% 96%,rgba(22,119,255,.28) 0%,transparent 42%);
+}
+.hero > .container{position:relative;z-index:2}
+.hero-main{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:48px;align-items:center}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:6px 14px;border-radius:999px;
+  font-size:12.5px;font-weight:600;letter-spacing:.1em;color:#CFE3FF;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+}
+.pulse-dot{position:relative;width:7px;height:7px;border-radius:50%;background:#6FB1FF;box-shadow:0 0 0 4px rgba(111,177,255,.2)}
+.hero h1{
+  margin-top:22px;
+  font-size:clamp(46px,4.3vw,68px);font-weight:800;line-height:1.12;letter-spacing:.03em;
+  color:#fff;text-shadow:0 8px 30px rgba(2,12,36,.35);
+}
+.hero-theme{
+  margin-top:12px;
+  font-size:clamp(21px,1.9vw,29px);font-weight:600;letter-spacing:.08em;color:#DCEBFF;
+}
+.hero-theme::before{
+  content:"";display:inline-block;width:34px;height:3px;border-radius:3px;margin-right:14px;vertical-align:middle;
+  background:linear-gradient(90deg,#69B1FF,#FFFFFF);
+}
+.hero-tagline{margin-top:18px;font-size:16.5px;font-weight:500;color:#A9CBFF;letter-spacing:.02em}
+.hero-summary{max-width:590px;margin-top:16px;font-size:15px;line-height:1.95;color:rgba(255,255,255,.8)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.meta-item{
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:12px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+}
+.meta-item span{font-size:11px;font-weight:600;letter-spacing:.14em;color:#9CC5FF}
+.meta-item b{font-size:16px;font-weight:700;letter-spacing:.04em;color:#fff}
+
+/* Hero 右侧：抽象网络节点视觉 */
+.hero-visual{position:relative;width:100%;max-width:420px;aspect-ratio:1/1;margin-left:auto}
+.hv-lines{position:absolute;inset:0;width:100%;height:100%}
+.hv-lines line{stroke:rgba(255,255,255,.22);stroke-width:.35;stroke-dasharray:1.4 1.4}
+.hv-ring{position:absolute;border-radius:50%;pointer-events:none}
+.hv-ring.r1{inset:0;border:1px solid rgba(255,255,255,.1)}
+.hv-ring.r2{inset:11%;border:1px dashed rgba(255,255,255,.22);animation:spin 70s linear infinite}
+.hv-ring.r3{inset:24%;border:1px solid rgba(255,255,255,.12);background:radial-gradient(circle,rgba(64,150,255,.2) 0%,transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hv-core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:128px;height:128px;border-radius:50%;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:#0958D9;background:radial-gradient(circle at 32% 26%,#FFFFFF 0%,#E3EFFF 62%,#C3DCFF 100%);
+  box-shadow:0 0 0 10px rgba(255,255,255,.07),0 28px 60px -16px rgba(0,0,0,.55);
+}
+.hv-core::before{
+  content:"";position:absolute;inset:-12px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);animation:pulse 3.8s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(.94);opacity:.75}100%{transform:scale(1.28);opacity:0}}
+.hv-core svg{width:28px;height:28px;margin-bottom:2px}
+.hv-core b{font-size:15px;font-weight:800;letter-spacing:.06em;line-height:1.2}
+.hv-core small{font-size:10.5px;font-weight:600;color:#4E6FA8;letter-spacing:.06em}
+.hv-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2}
+.hv-dot{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#CFE3FF;
+  background:rgba(10,42,107,.62);border:1px solid rgba(255,255,255,.26);
+  box-shadow:0 10px 22px -10px rgba(0,0,0,.6);backdrop-filter:blur(4px);
+}
+.hv-dot svg{width:19px;height:19px}
+.hv-node em{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.86);text-shadow:0 2px 8px rgba(2,12,36,.6)}
+
+/* Hero 底部：三层职业发展逻辑 */
+.hero-layers{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:center;
+  margin-top:52px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16);
+}
+.layer-item{display:flex;align-items:flex-start;gap:13px}
+.layer-tag{
+  flex-shrink:0;margin-top:2px;padding:3px 8px;border-radius:6px;white-space:nowrap;
+  font-size:11px;font-weight:700;letter-spacing:.08em;color:#9CC5FF;
+  border:1px solid rgba(156,197,255,.42);background:rgba(22,119,255,.14);
+}
+.layer-item b{display:block;font-size:15.5px;font-weight:700;letter-spacing:.03em;color:#fff}
+.layer-item small{display:block;margin-top:4px;font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.66);letter-spacing:.02em}
+.layer-arrow{display:grid;place-items:center;color:rgba(255,255,255,.38)}
+.layer-arrow svg{width:20px;height:20px}
+
+/* ============================================================
+   4. 通用区块与标题
+   ============================================================ */
+.section{position:relative;padding:78px 0 14px}
+.sec-head{max-width:820px;margin-bottom:34px}
+.sec-index{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sec-num{
+  font-size:14px;font-weight:800;letter-spacing:.06em;color:var(--primary);
+  padding:3px 9px;border-radius:7px;background:var(--primary-050);border:1px solid var(--primary-100);
+}
+.sec-kicker{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--text-3)}
+.sec-bar{flex:0 0 34px;height:1px;background:linear-gradient(90deg,var(--primary-light),transparent)}
+.sec-title{font-size:32px;font-weight:800;line-height:1.3;letter-spacing:.02em;color:#0F172A}
+.sec-sub{margin-top:12px;font-size:15px;line-height:1.85;color:var(--text-2)}
+.sec-note{margin-top:16px;font-size:12.5px;line-height:1.7;color:var(--text-3);display:flex;align-items:flex-start;gap:7px}
+.sec-note::before{content:"";flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--primary-light);margin-top:7px}
+.sec-hint{margin-left:auto;font-size:12.5px;color:var(--text-3);display:inline-flex;align-items:center;gap:6px}
+.sec-hint svg{width:14px;height:14px}
+
+/* ============================================================
+   5. 第二部分：项目全周期职能概览
+   ============================================================ */
+.lifecycle{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;position:relative}
+.life-node{
+  position:relative;display:flex;flex-direction:column;min-height:286px;
+  padding:22px 20px 20px;border-radius:16px;background:var(--card);
+  border:1px solid var(--line-soft);box-shadow:var(--shadow-sm);
+  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.life-node:hover{transform:translateY(-5px);border-color:var(--primary-200);box-shadow:var(--shadow-md)}
+.life-node:not(:last-child)::after{
+  content:"";position:absolute;top:46px;right:-13px;width:8px;height:8px;z-index:2;
+  border-top:2px solid var(--primary-light);border-right:2px solid var(--primary-light);
+  transform:rotate(45deg);
+}
+.life-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.life-ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--primary-deep);
+  background:linear-gradient(180deg,#EAF3FF 0%,#D8E9FF 100%);border:1px solid #D2E4FF;
+}
+.life-ico svg{width:23px;height:23px}
+.life-step{font-size:26px;font-weight:800;letter-spacing:.02em;color:#D9E6FA;line-height:1}
+.life-node h3{font-size:16.5px;font-weight:700;line-height:1.45;color:#0F172A;margin-bottom:9px}
+.life-node p{font-size:13px;line-height:1.8;color:var(--text-2)}
+.life-role{
+  margin-top:auto;padding-top:14px;
+}
+.life-role span{
+  display:inline-block;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:600;line-height:1.5;
+  color:var(--primary-deep);background:var(--primary-050);border:1px solid #D9E9FF;
+}
+.life-node.is-ai{background:linear-gradient(180deg,#F7FBFF 0%,#FFFFFF 62%);border-color:#CFE3FF}
+.life-node.is-ai .life-ico{
+  color:#fff;border-color:transparent;
+  background:linear-gradient(135deg,#1677FF 0%,#0958D9 100%);
+  box-shadow:0 10px 20px -10px rgba(22,119,255,.75);
+}
+.life-node.is-ai .life-step{color:#B9D6FF}
+.life-node.is-ai .life-role span{color:#fff;background:linear-gradient(135deg,#1677FF,#0958D9);border-color:transparent}
+
+/* ============================================================
+   6. 第三部分：六项核心工作职能
+   ============================================================ */
+.mod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.mod-card{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  padding:26px 24px 22px;border-radius:18px;background:var(--card);
+  border:1px solid var(--line-soft);box-shadow:var(--shadow-sm);
+  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.mod-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#0958D9,#1677FF 45%,#69B1FF);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.mod-card:hover{transform:translateY(-6px);border-color:var(--primary-200);box-shadow:var(--shadow-md)}
+.mod-card:hover::before{transform:scaleX(1)}
+.mod-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.mod-ico{
+  flex-shrink:0;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
+  color:var(--primary-deep);background:linear-gradient(180deg,#EAF3FF 0%,#D8E9FF 100%);border:1px solid #D2E4FF;
+  transition:background .28s ease,color .28s ease,transform .28s ease;
+}
+.mod-ico svg{width:24px;height:24px}
+.mod-card:hover .mod-ico{background:linear-gradient(135deg,#1677FF,#0958D9);color:#fff;border-color:transparent}
+.mod-idx-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:5px}
+.mod-idx{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--primary)}
+.mod-flag{
+  font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:999px;
+  color:#7A4E00;background:#FFF4D6;border:1px solid #FFE2A3;
+}
+.mod-card h3{font-size:17.5px;font-weight:700;line-height:1.5;color:#0F172A}
+.mod-list{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.mod-list li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.78;color:#3B4759}
+.mod-list li::before{
+  content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;
+  background:var(--primary-light);box-shadow:0 0 0 3px rgba(64,150,255,.14);
+}
+.mod-list li b{font-weight:700;color:#0F172A}
+.mod-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:14px;border-top:1px dashed #E3EAF4}
+.mod-tags span{
+  padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.5;
+  color:var(--primary-deep);background:#F4F8FF;border:1px solid #DCE9FB;
+}
+.mod-card.is-ai{background:linear-gradient(180deg,#F6FAFF 0%,#FFFFFF 58%);border-color:#CFE3FF}
+.mod-card.is-ai::before{transform:scaleX(1);background:linear-gradient(90deg,#0958D9,#1677FF 50%,#69B1FF)}
+.mod-card.is-ai .mod-ico{color:#fff;border-color:transparent;background:linear-gradient(135deg,#1677FF,#0958D9);box-shadow:0 10px 20px -10px rgba(22,119,255,.75)}
+.mod-card.is-ai .mod-tags span{color:#fff;background:linear-gradient(135deg,#1677FF,#0958D9);border-color:transparent}
+
+/* ============================================================
+   7. 第四部分：个人综合能力结构
+   ============================================================ */
+.cap-layout{display:grid;grid-template-columns:480px minmax(0,1fr);gap:52px;align-items:center}
+.cap-visual{position:relative;width:480px;height:480px;margin:0 auto}
+.cap-orbit{position:absolute;inset:44px;border-radius:50%;border:1px dashed #D3E2F5;z-index:0}
+/* 六段式环形图：每一段对应一个能力维度，仅作结构表达，不含任何数值 */
+.cap-ring{
+  position:absolute;inset:64px;border-radius:50%;z-index:1;
+  /* 0deg 指向正上方：六段分别居中于 0°/60°/120°/180°/240°/300°，与六个能力节点一一对应 */
+  background:conic-gradient(from -30deg,
+    #0958D9 0deg 57deg, transparent 57deg 60deg,
+    #1677FF 60deg 117deg, transparent 117deg 120deg,
+    #4096FF 120deg 177deg, transparent 177deg 180deg,
+    #69B1FF 180deg 237deg, transparent 237deg 240deg,
+    #4096FF 240deg 297deg, transparent 297deg 300deg,
+    #1677FF 300deg 357deg, transparent 357deg 360deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));
+}
+.cap-ring-soft{position:absolute;inset:62px;border-radius:50%;z-index:1;border:1px solid #DCE8F8}
+.cap-core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  width:176px;height:176px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(circle at 34% 26%,#FFFFFF 0%,#F1F7FF 60%,#E1EEFF 100%);
+  border:1px solid #CFE2FB;box-shadow:0 22px 48px -22px rgba(9,88,217,.5),0 0 0 8px rgba(255,255,255,.65);
+}
+.cap-core .ico{width:26px;height:26px;color:var(--primary-deep);margin-bottom:6px}
+.cap-core small{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--text-2)}
+.cap-core b{font-size:21px;font-weight:800;letter-spacing:.06em;color:#0F172A;margin:2px 0 5px}
+.cap-core em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--primary-deep)}
+.cap-node{position:absolute;transform:translate(-50%,-22px);z-index:3;width:140px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.cap-dot{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--primary-deep);
+  background:#fff;border:1px solid #CFE2FB;box-shadow:0 10px 22px -10px rgba(9,88,217,.45);
+  transition:transform .25s ease, background .25s ease, color .25s ease;
+}
+.cap-dot svg{width:20px;height:20px}
+.cap-node:hover .cap-dot{transform:translateY(-2px);background:linear-gradient(135deg,#1677FF,#0958D9);color:#fff}
+.cap-name{
+  font-size:11.5px;font-weight:600;line-height:1.45;color:#334155;white-space:nowrap;
+  padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.94);border:1px solid #E6EEF8;
+}
+.cap-list{display:flex;flex-direction:column;gap:11px}
+.cap-row{
+  display:flex;align-items:flex-start;gap:15px;padding:15px 18px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line-soft);box-shadow:var(--shadow-sm);
+  transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.cap-row:hover{transform:translateX(5px);border-color:var(--primary-200);box-shadow:var(--shadow-md)}
+.cap-num{
+  flex-shrink:0;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--primary-deep);
+  background:linear-gradient(180deg,#EAF3FF 0%,#D8E9FF 100%);border:1px solid #D2E4FF;
+}
+.cap-row h4{font-size:15.5px;font-weight:700;line-height:1.5;color:#0F172A}
+.cap-row p{margin-top:3px;font-size:13px;line-height:1.72;color:var(--text-2)}
+.cap-note{
+  margin-top:4px;padding:12px 16px;border-radius:12px;font-size:12.5px;line-height:1.7;color:#3B5B8F;
+  background:linear-gradient(135deg,#F1F7FF,#EAF3FF);border:1px solid #D6E8FF;
+}
+
+/* ============================================================
+   8. 第五部分：AI 测试实践专题
+   ============================================================ */
+.ai-panel{
+  position:relative;overflow:hidden;color:#fff;border-radius:26px;padding:42px 44px 40px;
+  background:linear-gradient(135deg,#061B45 0%,#082D74 48%,#0B4FC4 100%);
+  box-shadow:var(--shadow-lg);
+}
+.ai-panel::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 90% at 78% 20%,#000 0%,transparent 76%);
+  mask-image:radial-gradient(ellipse 80% 90% at 78% 20%,#000 0%,transparent 76%);
+}
+.ai-panel::after{
+  content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(64,150,255,.4) 0%,transparent 68%);
+}
+.ai-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:40px;align-items:start}
+.ai-col-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.ai-col-head h3{font-size:19px;font-weight:700;letter-spacing:.04em;color:#fff}
+.ai-chip{
+  font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:999px;
+  color:#CFE3FF;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+}
+.ai-chip.is-warm{color:#FFE2A3;background:rgba(255,180,0,.12);border-color:rgba(255,210,120,.35)}
+.ai-flow{display:flex;flex-direction:column}
+.ai-step{
+  display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;
+  background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.16);
+  transition:background .25s ease, border-color .25s ease, transform .25s ease;
+}
+.ai-step:hover{background:rgba(255,255,255,.13);border-color:rgba(140,195,255,.5);transform:translateX(3px)}
+.ai-step-no{
+  flex-shrink:0;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1677FF,#4096FF);
+  box-shadow:0 8px 16px -8px rgba(22,119,255,.9);
+}
+.ai-step h4{font-size:15.5px;font-weight:700;line-height:1.45;color:#fff;letter-spacing:.03em}
+.ai-step p{margin-top:2px;font-size:12px;line-height:1.6;color:rgba(255,255,255,.68)}
+.ai-state{
+  margin-left:auto;flex-shrink:0;padding:3px 9px;border-radius:999px;white-space:nowrap;
+  font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#CFE3FF;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+}
+.ai-step.is-bridge{background:rgba(255,255,255,.045);border-style:dashed;border-color:rgba(255,255,255,.3)}
+.ai-step.is-bridge .ai-step-no{background:rgba(255,255,255,.14);box-shadow:none;color:#CFE3FF}
+.ai-step.is-bridge .ai-state{color:#FFE2A3;background:rgba(255,180,0,.12);border-color:rgba(255,210,120,.35)}
+.ai-arrow{display:flex;align-items:center;justify-content:center;height:22px;color:#6FB1FF}
+.ai-arrow svg{width:16px;height:16px}
+.ai-foot{
+  margin-top:16px;padding:11px 14px;border-radius:11px;font-size:12px;line-height:1.7;color:rgba(255,255,255,.72);
+  background:rgba(4,18,48,.34);border:1px solid rgba(255,255,255,.12);
+}
+.ai-foot b{color:#FFE2A3;font-weight:700}
+.ai-explore{display:flex;flex-direction:column;gap:10px}
+.ai-item{
+  display:flex;align-items:flex-start;gap:13px;padding:12px 14px;border-radius:13px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  transition:background .25s ease, border-color .25s ease;
+}
+.ai-item:hover{background:rgba(255,255,255,.12);border-color:rgba(140,195,255,.45)}
+.ai-item-ico{
+  flex-shrink:0;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  color:#9CCBFF;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);
+}
+.ai-item-ico svg{width:18px;height:18px}
+.ai-item h4{font-size:14.5px;font-weight:700;line-height:1.5;color:#fff;letter-spacing:.02em}
+.ai-item p{margin-top:2px;font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.68)}
+
+/* ============================================================
+   9. 第六部分：未来职业发展规划
+   ============================================================ */
+.plan-ribbon{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;
+  padding:15px 22px;margin-bottom:26px;border-radius:14px;
+  background:linear-gradient(90deg,#F7FAFF 0%,#EEF5FF 50%,#F7FAFF 100%);border:1px solid #D9E8FB;
+}
+.ribbon-step{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;letter-spacing:.04em;color:#0F172A}
+.ribbon-step i{
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;
+  font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1677FF,#0958D9);
+}
+.ribbon-step:nth-child(3) i{background:linear-gradient(135deg,#4096FF,#1677FF)}
+.ribbon-step:nth-child(5) i{background:linear-gradient(135deg,#69B1FF,#4096FF)}
+.ribbon-arrow{display:grid;place-items:center;color:#8FBFFF}
+.ribbon-arrow svg{width:18px;height:18px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.plan-card{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  padding:26px 24px 24px;border-radius:20px;background:var(--card);
+  border:1px solid var(--line-soft);box-shadow:var(--shadow-sm);
+  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.plan-card::after{
+  content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(22,119,255,.1) 0%,transparent 70%);pointer-events:none;
+}
+.plan-card:hover{transform:translateY(-6px);border-color:var(--primary-200);box-shadow:var(--shadow-md)}
+.plan-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.plan-meta{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.plan-badge{
+  display:inline-flex;align-items:center;height:28px;padding:0 13px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:.1em;color:#fff;
+  background:linear-gradient(135deg,#1677FF,#0958D9);box-shadow:0 8px 16px -8px rgba(22,119,255,.8);
+}
+.plan-card:nth-child(2) .plan-badge{background:linear-gradient(135deg,#2B8CFF,#1677FF)}
+.plan-card:nth-child(3) .plan-badge{background:linear-gradient(135deg,#4096FF,#1677FF)}
+.plan-phase{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--primary-deep);padding:2px 0}
+.plan-ico{
+  flex-shrink:0;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+  color:var(--primary-deep);background:linear-gradient(180deg,#EAF3FF 0%,#D8E9FF 100%);border:1px solid #D2E4FF;
+  transition:background .28s ease,color .28s ease;
+}
+.plan-ico svg{width:25px;height:25px}
+.plan-card:hover .plan-ico{background:linear-gradient(135deg,#1677FF,#0958D9);color:#fff;border-color:transparent}
+.plan-card h3{font-size:19px;font-weight:700;line-height:1.5;color:#0F172A;margin-bottom:14px;letter-spacing:.01em}
+.plan-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.plan-list li{position:relative;padding-left:17px;font-size:13.5px;line-height:1.78;color:#3B4759}
+.plan-list li::before{
+  content:"";position:absolute;left:3px;top:9px;width:5px;height:5px;border-radius:50%;
+  background:var(--primary-light);box-shadow:0 0 0 3px rgba(64,150,255,.14);
+}
+.plan-list li b{font-weight:700;color:#0F172A}
+.plan-goal{
+  margin-top:auto;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#F2F8FF 0%,#E9F2FF 100%);
+  border:1px solid #D6E8FF;border-left:3px solid var(--primary);
+}
+.plan-goal span{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--primary-deep);margin-bottom:5px}
+.plan-goal p{font-size:13.5px;font-weight:600;line-height:1.75;color:#16345F}
+
+/* ============================================================
+   10. 第七部分：职业成长路线
+   ============================================================ */
+.roadmap{position:relative;padding-top:42px}
+.road-line{
+  position:absolute;left:11%;right:11%;top:15px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,#0958D9 0%,#1677FF 36%,#4096FF 70%,#69B1FF 100%);
+}
+.road-line::after{
+  content:"";position:absolute;right:-2px;top:-4px;width:0;height:0;
+  border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;border-left:10px solid #69B1FF;
+}
+.road-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.road-item{
+  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:26px 20px 22px;border-radius:18px;background:var(--card);
+  border:1px solid var(--line-soft);box-shadow:var(--shadow-sm);cursor:pointer;color:inherit;
+  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease, background .28s ease, opacity .28s ease;
+}
+.road-item:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.road-dot{
+  position:absolute;top:-38px;left:50%;transform:translateX(-50%);
+  width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--primary);
+  box-shadow:0 0 0 6px rgba(22,119,255,.12);
+  transition:background .28s ease, border-color .28s ease, box-shadow .28s ease, transform .28s ease;
+}
+.road-item:nth-child(2) .road-dot{border-color:#1677FF}
+.road-item:nth-child(3) .road-dot{border-color:#4096FF}
+.road-item:nth-child(4) .road-dot{border-color:#69B1FF}
+.road-item.is-active{
+  transform:translateY(-5px);background:linear-gradient(180deg,#FFFFFF 0%,#F3F8FF 100%);
+  border-color:#B7D6FF;box-shadow:var(--shadow-md);
+}
+.road-item.is-active .road-dot{
+  background:linear-gradient(135deg,#1677FF,#0958D9);border-color:#fff;
+  box-shadow:0 0 0 4px rgba(22,119,255,.22),0 0 0 7px rgba(22,119,255,.1);transform:translateX(-50%) scale(1.12);
+}
+.road-item:not(.is-active){opacity:.86}
+.road-item:not(.is-active):hover{opacity:1;border-color:var(--primary-200)}
+.road-phase{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--primary);margin-bottom:6px}
+.road-title{font-size:18px;font-weight:700;line-height:1.45;color:#0F172A;margin-bottom:9px}
+.road-desc{font-size:13.5px;line-height:1.8;color:var(--text-2);margin-bottom:16px}
+.road-layer{
+  margin-top:auto;padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.04em;
+  color:var(--primary-deep);background:#F1F7FF;border:1px solid #D6E8FF;
+}
+.road-item.is-active .road-layer{color:#fff;background:linear-gradient(135deg,#1677FF,#0958D9);border-color:transparent}
+.road-caption{
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;
+  font-size:13px;color:var(--text-2);text-align:center;
+}
+.road-caption svg{width:15px;height:15px;color:var(--primary)}
+.road-caption b{color:var(--primary-deep);font-weight:700}
+
+/* ============================================================
+   11. 第八部分：结束语
+   ============================================================ */
+.closing-wrap{padding:78px 0 62px}
+.closing{
+  position:relative;overflow:hidden;color:#fff;text-align:center;border-radius:28px;
+  padding:60px 48px 46px;
+  background:linear-gradient(130deg,#04173F 0%,#062B74 42%,#0A4CC0 78%,#1677FF 100%);
+  box-shadow:var(--shadow-lg);
+}
+.closing::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 95% at 50% 0%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(ellipse 75% 95% at 50% 0%,#000 0%,transparent 78%);
+}
+.closing::after{
+  content:"";position:absolute;left:50%;bottom:-220px;width:640px;height:420px;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(ellipse,rgba(64,150,255,.45) 0%,transparent 68%);
+}
+.closing > *{position:relative;z-index:2}
+.closing-eyebrow{
+  display:inline-flex;align-items:center;gap:9px;padding:5px 14px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:.16em;color:#CFE3FF;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+}
+.closing h2{
+  margin:20px auto 0;max-width:900px;
+  font-size:clamp(28px,2.6vw,40px);font-weight:800;line-height:1.42;letter-spacing:.04em;color:#fff;
+  text-shadow:0 8px 26px rgba(2,12,36,.4);
+}
+.closing-text{max-width:800px;margin:20px auto 0;font-size:15.5px;line-height:2;color:rgba(255,255,255,.82)}
+.closing-pillars{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pillar{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;
+  font-size:13.5px;font-weight:600;letter-spacing:.04em;color:#E6F1FF;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+}
+.pillar svg{width:16px;height:16px;color:#8FC3FF}
+.closing-foot{
+  display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;
+  margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);
+  font-size:13px;color:rgba(255,255,255,.66);letter-spacing:.06em;
+}
+.closing-foot b{color:#fff;font-weight:700;letter-spacing:.08em}
+.closing-foot i{width:1px;height:14px;background:rgba(255,255,255,.25);font-style:normal}
+
+/* ============================================================
+   12. 悬浮控件：回到顶部 / 演示控制
+   ============================================================ */
+.back-top{
+  position:fixed;right:24px;bottom:24px;z-index:110;
+  width:44px;height:44px;border-radius:50%;border:1px solid #D6E4F8;cursor:pointer;
+  display:grid;place-items:center;color:var(--primary-deep);background:#fff;
+  box-shadow:0 14px 30px -12px rgba(9,88,217,.45);
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .3s ease, transform .3s ease, visibility .3s ease, background .2s ease, color .2s ease;
+}
+.back-top svg{width:18px;height:18px}
+.back-top.is-show{opacity:1;visibility:visible;transform:translateY(0)}
+.back-top:hover{background:linear-gradient(135deg,#1677FF,#0958D9);color:#fff;border-color:transparent}
+.present-dock{
+  position:fixed;top:18px;right:24px;z-index:115;display:none;align-items:center;gap:10px;
+  padding:8px;border-radius:14px;background:rgba(255,255,255,.92);
+  border:1px solid var(--line);box-shadow:0 16px 36px -16px rgba(15,23,42,.3);
+  backdrop-filter:blur(10px);
+}
+
+/* ============================================================
+   13. 演示 / 汇报模式
+   ============================================================ */
+body.present .topbar{transform:translateY(-110%);opacity:0;pointer-events:none}
+body.present .present-dock{display:flex}
+body.present .page{zoom:1.1}
+body.present .back-top{right:24px;bottom:24px}
+
+/* ============================================================
+   14. 响应式适配（桌面优先，兼顾较小屏幕）
+   ============================================================ */
+@media (max-width:1320px){
+  .nav a{padding:9px 8px;font-size:13px}
+  .topbar-inner{gap:14px}
+}
+@media (max-width:1180px){
+  .brand-text small{display:none}
+  .nav{display:none}
+  .hero-main{grid-template-columns:1fr;gap:40px}
+  .hero-visual{max-width:360px;margin:0 auto}
+  .cap-layout{grid-template-columns:1fr;gap:40px}
+  .ai-grid{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:1040px){
+  .lifecycle{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .life-node:not(:last-child)::after{display:none}
+  .mod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plan-grid{grid-template-columns:1fr}
+  .road-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}
+  .road-line{display:none}
+  .road-item{padding-top:30px}
+  .road-dot{top:-11px}
+  .hero-layers{grid-template-columns:1fr;gap:16px}
+  .layer-arrow{display:none}
+}
+@media (max-width:720px){
+  .container{padding:0 18px}
+  .lifecycle,.mod-grid,.road-grid{grid-template-columns:1fr}
+  .cap-visual{width:100%;max-width:460px;height:auto;aspect-ratio:1/1}
+  .sec-title{font-size:26px}
+  .ai-panel{padding:28px 20px}
+  .closing{padding:42px 22px 36px}
+  .top-actions .btn-ghost span{display:none}
+}
+
+/* ============================================================
+   15. 打印 / 导出 PDF 样式
+   ============================================================ */
+@page{size:A4 landscape;margin:10mm 11mm}
+@media print{
+  html{scroll-behavior:auto}
+  body{
+    background:#fff !important;color:var(--text);
+    -webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;
+    font-size:12px;
+  }
+  .topbar,.back-top,.present-dock,.sec-hint,.no-print{display:none !important}
+  body.present .page,.page{zoom:1 !important}
+  html.js [data-reveal]{opacity:1 !important;translate:0 0 !important;transition:none !important}
+  .container{max-width:none !important;padding:0 !important}
+  /* 打印宽度约为 A4 横向可打印区域，需覆盖屏幕端的响应式栅格，保持多列排版 */
+  .hero-main{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:28px}
+  .hero-layers{grid-template-columns:1fr auto 1fr auto 1fr;gap:10px}
+  .layer-arrow{display:grid}
+  .lifecycle{grid-template-columns:repeat(5,minmax(0,1fr));break-inside:avoid;page-break-inside:avoid}
+  .life-node:not(:last-child)::after{display:block}
+  .mod-grid{grid-template-columns:repeat(3,minmax(0,1fr));break-inside:avoid;page-break-inside:avoid}
+  .plan-grid{grid-template-columns:repeat(3,minmax(0,1fr));break-inside:avoid;page-break-inside:avoid}
+  .road-grid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:0;break-inside:avoid;page-break-inside:avoid}
+  .road-line{display:block}
+  .cap-layout{break-inside:avoid;page-break-inside:avoid}
+  .ai-grid{break-inside:avoid;page-break-inside:avoid}
+  /* 封面单独成页 */
+  .hero{
+    display:flex;flex-direction:column;justify-content:center;
+    min-height:178mm;padding:34px 26px 30px !important;border-radius:0;
+    break-after:page;page-break-after:always;
+  }
+  .hero::before,.hero::after{display:none}
+  .hero > .container{padding:0 !important}
+  .hero h1{font-size:46px;margin-top:14px}
+  .hero-theme{font-size:22px}
+  .hero-tagline{font-size:14px;margin-top:10px}
+  .hero-summary{font-size:12.5px;margin-top:10px;line-height:1.8}
+  .hero-meta{margin-top:18px}
+  .meta-item{padding:7px 14px}
+  .meta-item b{font-size:14px}
+  .hero-visual{max-width:300px}
+  .hv-ring.r2,.hv-core::before{animation:none !important}
+  .hero-layers{margin-top:26px;padding-top:16px}
+  .layer-item b{font-size:13.5px}
+  .layer-item small{font-size:11px}
+  .section{padding:20px 0 6px !important}
+  .sec-head{margin-bottom:16px;break-inside:avoid;break-after:avoid;page-break-after:avoid}
+  .sec-title{font-size:23px}
+  .sec-sub{font-size:12.5px;margin-top:6px}
+  .sec-note{font-size:10.5px;margin-top:8px}
+  .lifecycle{gap:10px}
+  .life-node{min-height:0;padding:14px 13px 13px;border-radius:12px;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .life-node:not(:last-child)::after{right:-8px}
+  .life-top{margin-bottom:9px}
+  .life-ico{width:36px;height:36px;border-radius:10px}
+  .life-ico svg{width:18px;height:18px}
+  .life-step{font-size:20px}
+  .life-node h3{font-size:13.5px;margin-bottom:5px}
+  .life-node p{font-size:10.5px;line-height:1.65}
+  .life-role{padding-top:9px}
+  .life-role span{font-size:10px;padding:3px 8px}
+  .mod-grid{gap:12px}
+  .mod-card{padding:16px 15px 14px;border-radius:13px;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .mod-head{gap:10px;margin-bottom:9px}
+  .mod-ico{width:36px;height:36px;border-radius:10px}
+  .mod-ico svg{width:18px;height:18px}
+  .mod-card h3{font-size:14px}
+  .mod-list{gap:4px;margin-bottom:10px}
+  .mod-list li{font-size:11px;line-height:1.62;padding-left:13px}
+  .mod-list li::before{top:7px;width:4px;height:4px}
+  .mod-tags{padding-top:9px;gap:5px}
+  .mod-tags span{font-size:9.5px;padding:2px 7px}
+  .cap-layout{grid-template-columns:360px minmax(0,1fr);gap:24px}
+  .cap-visual{width:360px;height:360px}
+  .cap-core{width:132px;height:132px}
+  .cap-core b{font-size:16px}
+  .cap-core em{font-size:9.5px;white-space:nowrap}
+  .cap-core .ico{width:20px;height:20px;margin-bottom:3px}
+  .cap-node{width:104px;gap:3px}
+  .cap-dot{width:32px;height:32px}
+  .cap-dot svg{width:15px;height:15px}
+  .cap-name{font-size:9.5px;padding:1px 5px}
+  .cap-list{gap:6px}
+  .cap-row{padding:9px 12px;gap:10px;border-radius:11px;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .cap-num{width:28px;height:28px;font-size:10px;border-radius:8px}
+  .cap-row h4{font-size:12.5px}
+  .cap-row p{font-size:10.5px;line-height:1.6;margin-top:1px}
+  .cap-note{font-size:10.5px;padding:8px 11px;margin-top:0}
+  .ai-panel{padding:22px 24px;border-radius:18px;box-shadow:none}
+  .ai-panel::before,.ai-panel::after{display:none}
+  .ai-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:22px}
+  .ai-col-head{margin-bottom:10px}
+  .ai-col-head h3{font-size:15px}
+  .ai-step{padding:8px 11px;gap:10px;border-radius:11px;break-inside:avoid;page-break-inside:avoid}
+  .ai-step-no{width:26px;height:26px;font-size:10px}
+  .ai-step h4{font-size:12.5px}
+  .ai-step p{font-size:10px}
+  .ai-state{font-size:9px;padding:2px 7px}
+  .ai-arrow{height:14px}
+  .ai-arrow svg{width:12px;height:12px}
+  .ai-foot{font-size:10px;padding:8px 10px;margin-top:10px}
+  .ai-explore{gap:6px}
+  .ai-item{padding:8px 10px;gap:9px;border-radius:10px;break-inside:avoid;page-break-inside:avoid}
+  .ai-item-ico{width:28px;height:28px;border-radius:8px}
+  .ai-item-ico svg{width:14px;height:14px}
+  .ai-item h4{font-size:12px}
+  .ai-item p{font-size:10px;line-height:1.55}
+  .plan-ribbon{padding:9px 14px;margin-bottom:14px}
+  .ribbon-step{font-size:12px}
+  .plan-grid{gap:12px}
+  .plan-card{padding:16px 15px 14px;border-radius:14px;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .plan-head{margin-bottom:9px}
+  .plan-ico{width:36px;height:36px;border-radius:10px}
+  .plan-ico svg{width:18px;height:18px}
+  .plan-badge{height:22px;padding:0 10px;font-size:10px}
+  .plan-card h3{font-size:14px;margin-bottom:8px}
+  .plan-list{gap:3px;margin-bottom:11px}
+  .plan-list li{font-size:10.5px;line-height:1.6}
+  .plan-list li::before{top:6px;width:4px;height:4px}
+  .plan-goal{padding:9px 11px;border-radius:9px}
+  .plan-goal span{font-size:9.5px;margin-bottom:2px}
+  .plan-goal p{font-size:11px;line-height:1.62}
+  .roadmap{padding-top:30px}
+  .road-grid{gap:12px}
+  .road-item{padding:18px 12px 14px;border-radius:13px;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .road-dot{top:-27px;width:16px;height:16px;border-width:2px}
+  .road-line{top:10px}
+  .road-phase{font-size:9.5px;margin-bottom:3px}
+  .road-title{font-size:14px;margin-bottom:5px}
+  .road-desc{font-size:10.5px;line-height:1.6;margin-bottom:9px}
+  .road-layer{font-size:9.5px;padding:3px 9px}
+  .road-caption{display:none}
+  .closing-wrap{padding:20px 0 0}
+  .closing{padding:30px 30px 24px;border-radius:18px;box-shadow:none}
+  .closing::after{display:none}
+  .closing h2{font-size:26px;margin-top:12px}
+  .closing-text{font-size:12px;margin-top:10px;line-height:1.85}
+  .closing-pillars{margin-top:14px;gap:8px}
+  .pillar{font-size:11px;padding:6px 13px}
+  .closing-foot{margin-top:16px;padding-top:12px;font-size:11px}
+  .section,.hero,.closing{break-inside:auto}
+}
+</style>
+</head>
+<body>
+<!-- 内联 SVG 图标库：不依赖外网 CDN，离线打开亦可完整显示 -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.2c0 4.5-2.9 8.2-7 9.8-4.1-1.6-7-5.3-7-9.8V6z"/><path d="M9 12l2.1 2.1L15.2 10"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 8.2L12 13l8.7-4.8M12 13v8"/><path d="M7.5 5.5l9 5.2"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 4.6L17.5 9.5l-4.7 1.9L11 16l-1.8-4.6L4.5 9.5l4.7-1.9z"/><path d="M18.5 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></symbol>
+    <symbol id="i-net" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12l-5.6 4.8M12 12l5.6 4.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.4 12.3l2.5 2.5 4.7-5.3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.2l9 5 9-5"/><path d="M3 16.4l9 5 9-5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7.2h8M8 11h5.5"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.6"/><rect x="14" y="15" width="7" height="6" rx="1.6"/><path d="M10 6h4a3 3 0 0 1 3 3v6"/><path d="M6 9v6a3 3 0 0 0 3 3h5"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4.6"/><circle cx="12" cy="3.4" r="1"/><path d="M9 13h.01M15 13h.01M9.5 16h5"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.6" rx="7.5" ry="2.8"/><path d="M4.5 5.6v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/><path d="M4.5 11.6v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 5h11l-2 3.6L16 12H5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.6a8 8 0 0 1-11.6 7.1L4 20.4l1.8-5A8 8 0 1 1 21 11.6z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-click" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M15 10V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.4-1.9L3 15.4a1.7 1.7 0 0 1 2.5-2.3L9 15.5V11a1.5 1.5 0 0 1 3 0"/></symbol>
+  </defs>
+</svg>
+
+<!-- 顶部导航 -->
+<header class="topbar" id="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top" aria-label="返回页面顶部">
+      <span class="brand-mark"><svg class="ico"><use href="#i-shield"/></svg></span>
+      <span class="brand-text"><b>张晨阳</b><small>软件测试工程师</small></span>
+    </a>
+    <nav class="nav" aria-label="页面章节导航">
+      <a href="#top">概览</a>
+      <a href="#lifecycle">全周期职能</a>
+      <a href="#functions">核心职能</a>
+      <a href="#capability">能力结构</a>
+      <a href="#ai">AI 实践</a>
+      <a href="#career">职业规划</a>
+      <a href="#growth">成长路线</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="btnPresent" type="button" aria-pressed="false">
+        <svg class="ico"><use href="#i-monitor"/></svg><span>演示模式</span>
+      </button>
+      <button class="btn btn-primary" type="button" data-print>
+        <svg class="ico"><use href="#i-printer"/></svg><span>打印 / 导出 PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page" id="page">
+<!-- ==================== 第一部分：封面 / Hero ==================== -->
+<section class="hero" id="hero" aria-label="汇报封面">
+  <div class="container">
+    <div class="hero-main">
+      <div class="hero-copy">
+        <span class="hero-eyebrow"><span class="pulse-dot"></span>岗位职能汇报 · 职业发展规划</span>
+        <h1>软件测试工程师</h1>
+        <p class="hero-theme">项目职能与职业发展规划</p>
+        <p class="hero-tagline">从项目全周期参与，到测试交付独立支撑，再到 AI 测试体系建设。</p>
+        <p class="hero-summary">围绕项目全生命周期，逐步形成需求理解、测试执行、环境部署、交付支撑及 AI 测试实践相结合的综合工作能力。</p>
+        <div class="hero-meta">
+          <div class="meta-item"><span>汇报人</span><b>张晨阳</b></div>
+          <div class="meta-item"><span>岗 位</span><b>软件测试工程师</b></div>
+        </div>
+      </div>
+
+      <!-- 右侧：CSS / SVG 绘制的抽象网络节点视觉 -->
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="hv-lines" viewBox="0 0 100 100" focusable="false">
+          <line x1="50" y1="50" x2="50" y2="8"/>
+          <line x1="50" y1="50" x2="86.4" y2="29"/>
+          <line x1="50" y1="50" x2="86.4" y2="71"/>
+          <line x1="50" y1="50" x2="50" y2="92"/>
+          <line x1="50" y1="50" x2="13.6" y2="71"/>
+          <line x1="50" y1="50" x2="13.6" y2="29"/>
+        </svg>
+        <span class="hv-ring r1"></span>
+        <span class="hv-ring r2"></span>
+        <span class="hv-ring r3"></span>
+        <div class="hv-core">
+          <svg class="ico"><use href="#i-shield"/></svg>
+          <b>质量保障</b>
+          <small>测试 · 交付 · AI</small>
+        </div>
+        <div class="hv-node" style="left:50%;top:8%">
+          <span class="hv-dot"><svg class="ico"><use href="#i-doc"/></svg></span><em>需求</em>
+        </div>
+        <div class="hv-node" style="left:86.4%;top:29%">
+          <span class="hv-dot"><svg class="ico"><use href="#i-server"/></svg></span><em>环境</em>
+        </div>
+        <div class="hv-node" style="left:86.4%;top:71%">
+          <span class="hv-dot"><svg class="ico"><use href="#i-check"/></svg></span><em>测试</em>
+        </div>
+        <div class="hv-node" style="left:50%;top:92%">
+          <span class="hv-dot"><svg class="ico"><use href="#i-package"/></svg></span><em>交付</em>
+        </div>
+        <div class="hv-node" style="left:13.6%;top:71%">
+          <span class="hv-dot"><svg class="ico"><use href="#i-ai"/></svg></span><em>AI</em>
+        </div>
+        <div class="hv-node" style="left:13.6%;top:29%">
+          <span class="hv-dot"><svg class="ico"><use href="#i-net"/></svg></span><em>网络</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- 三层职业发展逻辑 -->
+    <div class="hero-layers" data-reveal>
+      <div class="layer-item">
+        <span class="layer-tag">第一层</span>
+        <div>
+          <b>本职工作能力</b>
+          <small>需求分析 · 测试执行 · 缺陷定位 · 质量保障</small>
+        </div>
+      </div>
+      <span class="layer-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span>
+      <div class="layer-item">
+        <span class="layer-tag">第二层</span>
+        <div>
+          <b>项目综合支撑能力</b>
+          <small>环境部署 · 服务器维护 · 靶场网络 · 验收交付 · 现场维护</small>
+        </div>
+      </div>
+      <span class="layer-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span>
+      <div class="layer-item">
+        <span class="layer-tag">第三层</span>
+        <div>
+          <b>AI 技术拓展能力</b>
+          <small>AI 自动化测试 · Agent · MCP · 测试 Skills · AI 工作流与知识库</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第二部分：项目全周期职能概览 ==================== -->
+<section class="section" id="lifecycle">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div class="sec-index"><span class="sec-num">02</span><span class="sec-kicker">PROJECT LIFECYCLE</span><span class="sec-bar"></span></div>
+      <h2 class="sec-title">项目全周期职能概览</h2>
+      <p class="sec-sub">以项目全生命周期为主线，从新项目接手到最终验收交付，再到 AI 测试能力拓展，呈现五个阶段的主要工作职能。</p>
+    </div>
+
+    <div class="lifecycle">
+      <article class="life-node" data-reveal style="--d:0ms">
+        <div class="life-top">
+          <span class="life-ico"><svg class="ico"><use href="#i-doc"/></svg></span>
+          <span class="life-step">01</span>
+        </div>
+        <h3>需求评审与分析</h3>
+        <p>从需求评审阶段起全程参与项目，熟悉需求文档内容，配合概要设计、详细设计等前期支撑文档，参与项目全周期及测试相关文档输出。</p>
+        <div class="life-role"><span>需求理解 · 前期参与</span></div>
+      </article>
+
+      <article class="life-node" data-reveal style="--d:70ms">
+        <div class="life-top">
+          <span class="life-ico"><svg class="ico"><use href="#i-server"/></svg></span>
+          <span class="life-step">02</span>
+        </div>
+        <h3>测试环境部署与维护</h3>
+        <p>从实际服务器系统及部署要求出发，针对不同平台与开发人员并行开展测试执行环境部署，着重测试服务器及平台维护，配合完善资产管理。</p>
+        <div class="life-role"><span>环境部署 · 资产维护</span></div>
+      </article>
+
+      <article class="life-node" data-reveal style="--d:140ms">
+        <div class="life-top">
+          <span class="life-ico"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <span class="life-step">03</span>
+        </div>
+        <h3>软件测试与质量保障</h3>
+        <p>依据需求评审梳理结果设计测试用例，执行全量软件测试流程，深入分析、定位缺陷并完成跟踪闭环，验证系统核心功能与质量。</p>
+        <div class="life-role"><span>用例设计 · 质量保障</span></div>
+      </article>
+
+      <article class="life-node" data-reveal style="--d:210ms">
+        <div class="life-top">
+          <span class="life-ico"><svg class="ico"><use href="#i-package"/></svg></span>
+          <span class="life-step">04</span>
+        </div>
+        <h3>项目验收与交付</h3>
+        <p>全力配合项目中后期验收交付场景，配合项目管理、销售等同事开展争议性问题核心验证，参与测试报告、验收报告等交付文档输出。</p>
+        <div class="life-role"><span>验收验证 · 交付支撑</span></div>
+      </article>
+
+      <article class="life-node is-ai" data-reveal style="--d:280ms">
+        <div class="life-top">
+          <span class="life-ico"><svg class="ico"><use href="#i-ai"/></svg></span>
+          <span class="life-step">05</span>
+        </div>
+        <h3>AI 测试探索与能力拓展</h3>
+        <p>配合师傅探索 AI 大模型在测试质量与效率场景中的应用，参与 AI 自动化测试平台开发，尝试搭建智能化测试体系并持续学习相关新实现。</p>
+        <div class="life-role"><span>前瞻探索 · 能力拓展</span></div>
+      </article>
+    </div>
+
+    <p class="sec-note">以上五个阶段用于组织原文工作内容，呈现项目全周期中的主要职能分布，不代表严格的时间先后顺序；其中 AI 测试相关内容仍处于探索与尝试阶段。</p>
+  </div>
+</section>
+
+<!-- ==================== 第三部分：核心工作职能深度展示 ==================== -->
+<section class="section" id="functions">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div class="sec-index"><span class="sec-num">03</span><span class="sec-kicker">CORE FUNCTIONS</span><span class="sec-bar"></span></div>
+      <h2 class="sec-title">核心工作职能深度展示</h2>
+      <p class="sec-sub">围绕项目实际工作，将岗位职能拆解为六个模块：从需求理解、环境部署、软件测试、验收交付，到 AI 测试探索与网络底层技能拓展。</p>
+    </div>
+
+    <div class="mod-grid">
+      <!-- 模块一 -->
+      <article class="mod-card" data-reveal style="--d:0ms">
+        <div class="mod-head">
+          <span class="mod-ico"><svg class="ico"><use href="#i-doc"/></svg></span>
+          <div>
+            <div class="mod-idx-row"><span class="mod-idx">模块一</span></div>
+            <h3>需求分析与项目全周期参与</h3>
+          </div>
+        </div>
+        <ul class="mod-list">
+          <li>从需求评审阶段起就完全参与项目</li>
+          <li>熟悉需求文档内容，准确理解项目需求</li>
+          <li>配合项目前期系统概要设计、详细设计说明等支撑文档</li>
+          <li>积极参与项目全周期及测试相关文档输出</li>
+        </ul>
+        <div class="mod-tags"><span>需求理解</span><span>前期参与</span><span>文档协作</span></div>
+      </article>
+
+      <!-- 模块二 -->
+      <article class="mod-card" data-reveal style="--d:70ms">
+        <div class="mod-head">
+          <span class="mod-ico"><svg class="ico"><use href="#i-server"/></svg></span>
+          <div>
+            <div class="mod-idx-row"><span class="mod-idx">模块二</span></div>
+            <h3>测试环境部署与服务器维护</h3>
+          </div>
+        </div>
+        <ul class="mod-list">
+          <li>从实际服务器系统及部署要求出发</li>
+          <li>针对不同平台，与开发人员并行开展测试执行环境部署</li>
+          <li>着重开展测试服务器及平台的维护工作</li>
+          <li>配合师傅完善相关资产管理工作</li>
+          <li>确保整个项目周期内相关资产的稳定性</li>
+        </ul>
+        <div class="mod-tags"><span>环境部署</span><span>服务器维护</span><span>资产管理</span></div>
+      </article>
+
+      <!-- 模块三 -->
+      <article class="mod-card" data-reveal style="--d:140ms">
+        <div class="mod-head">
+          <span class="mod-ico"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <div>
+            <div class="mod-idx-row"><span class="mod-idx">模块三</span></div>
+            <h3>软件测试与质量保障</h3>
+          </div>
+        </div>
+        <ul class="mod-list">
+          <li>依据需求评审梳理结果开展测试用例设计</li>
+          <li>执行全量软件测试流程，保障系统稳定性、易用性及功能高可用性</li>
+          <li>深入分析、定位产品缺陷或问题，按照规范流程完成问题跟踪闭环及处理</li>
+          <li>利用不同测试工具验证系统核心功能</li>
+          <li>调研开源测试工具，开展可用性验证并择优应用于平台，提高测试效率、拓宽测试工具选型</li>
+        </ul>
+        <div class="mod-tags"><span>用例设计</span><span>功能验证</span><span>缺陷定位</span><span>问题闭环</span><span>工具选型</span></div>
+      </article>
+
+      <!-- 模块四 -->
+      <article class="mod-card" data-reveal style="--d:0ms">
+        <div class="mod-head">
+          <span class="mod-ico"><svg class="ico"><use href="#i-package"/></svg></span>
+          <div>
+            <div class="mod-idx-row"><span class="mod-idx">模块四</span></div>
+            <h3>项目验收与交付支撑</h3>
+          </div>
+        </div>
+        <ul class="mod-list">
+          <li>全力配合项目中后期的验收交付场景</li>
+          <li>配合项目管理、销售等同事开展工作</li>
+          <li>针对具备争议性的问题开展核心验证</li>
+          <li>深入参与测试报告（功能 + 指标）、验收报告、测试大纲、用户操作手册等重要交付文档输出</li>
+        </ul>
+        <div class="mod-tags"><span>验收验证</span><span>跨部门协作</span><span>交付文档</span></div>
+      </article>
+
+      <!-- 模块五 -->
+      <article class="mod-card is-ai" data-reveal style="--d:70ms">
+        <div class="mod-head">
+          <span class="mod-ico"><svg class="ico"><use href="#i-ai"/></svg></span>
+          <div>
+            <div class="mod-idx-row"><span class="mod-idx">模块五</span><span class="mod-flag">探索阶段 · 持续尝试</span></div>
+            <h3>AI 测试实践与前瞻探索</h3>
+          </div>
+        </div>
+        <ul class="mod-list">
+          <li>配合师傅深入探索 AI 大模型在测试质量与效率场景中的应用</li>
+          <li>参与 AI 自动化测试平台的开发，尝试搭建智能化测试体系</li>
+          <li>实践基于 AI 大模型的需求解析、测试用例自动化生成、测试数据智能化构造、AI 测试报告自动化输出等场景</li>
+          <li>结合 AI 整理开源测试 Skills（QA_SKILLS）</li>
+          <li>学习测试 Agent-MCP 协议调用等新实现</li>
+        </ul>
+        <div class="mod-tags"><span>AI 大模型</span><span>自动化测试</span><span>测试 Skills</span><span>Agent-MCP</span></div>
+      </article>
+
+      <!-- 模块六 -->
+      <article class="mod-card" data-reveal style="--d:140ms">
+        <div class="mod-head">
+          <span class="mod-ico"><svg class="ico"><use href="#i-net"/></svg></span>
+          <div>
+            <div class="mod-idx-row"><span class="mod-idx">模块六</span></div>
+            <h3>网络与靶场底层技能拓展</h3>
+          </div>
+        </div>
+        <ul class="mod-list">
+          <li>日常工作中接触靶场网络技能相关知识</li>
+          <li>学习服务器内网配置</li>
+          <li>学习靶场桥接网络、NAT 网络、主机网络</li>
+          <li>学习靶场虚拟机网络接入与系统镜像</li>
+          <li>学习二层、三层交换等相关知识</li>
+          <li>持续拓宽技能储备，提升自身综合技术价值</li>
+        </ul>
+        <div class="mod-tags"><span>服务器网络</span><span>虚拟化网络</span><span>靶场环境</span><span>二三层交换</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第四部分：个人综合能力结构 ==================== -->
+<section class="section" id="capability">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div class="sec-index"><span class="sec-num">04</span><span class="sec-kicker">CAPABILITY MAP</span><span class="sec-bar"></span></div>
+      <h2 class="sec-title">个人综合能力结构</h2>
+      <p class="sec-sub">将六项工作职能进一步提炼为六个能力维度：以软件测试与质量保障为本职核心，向环境部署、验收交付、AI 测试探索与网络底层技术多向延伸，形成多维度协同的综合工作能力。</p>
+    </div>
+
+    <div class="cap-layout">
+      <!-- 六维协同环形结构图（纯 CSS + SVG 绘制，不含分值） -->
+      <div class="cap-visual" data-reveal>
+        <span class="cap-orbit"></span>
+        <span class="cap-ring"></span>
+        <span class="cap-ring-soft"></span>
+        <div class="cap-core">
+          <svg class="ico"><use href="#i-layers"/></svg>
+          <small>个人综合能力</small>
+          <b>六维协同</b>
+          <em>测试本职 · 项目支撑 · AI 拓展</em>
+        </div>
+        <div class="cap-node" style="left:50%;top:9.17%">
+          <span class="cap-dot"><svg class="ico"><use href="#i-doc"/></svg></span>
+          <span class="cap-name">需求理解与文档协作</span>
+        </div>
+        <div class="cap-node" style="left:85.35%;top:29.58%">
+          <span class="cap-dot"><svg class="ico"><use href="#i-server"/></svg></span>
+          <span class="cap-name">环境部署与维护</span>
+        </div>
+        <div class="cap-node" style="left:85.35%;top:70.42%">
+          <span class="cap-dot"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <span class="cap-name">软件测试与质量保障</span>
+        </div>
+        <div class="cap-node" style="left:50%;top:90.83%">
+          <span class="cap-dot"><svg class="ico"><use href="#i-package"/></svg></span>
+          <span class="cap-name">验收与交付支撑</span>
+        </div>
+        <div class="cap-node" style="left:14.65%;top:70.42%">
+          <span class="cap-dot"><svg class="ico"><use href="#i-ai"/></svg></span>
+          <span class="cap-name">AI 测试与智能化探索</span>
+        </div>
+        <div class="cap-node" style="left:14.65%;top:29.58%">
+          <span class="cap-dot"><svg class="ico"><use href="#i-net"/></svg></span>
+          <span class="cap-name">网络基础与靶场环境</span>
+        </div>
+      </div>
+
+      <!-- 六个能力维度说明 -->
+      <div class="cap-list">
+        <div class="cap-row" data-reveal>
+          <span class="cap-num">01</span>
+          <div>
+            <h4>需求理解与文档协作能力</h4>
+            <p>从需求评审阶段切入项目，熟悉需求与设计支撑文档，参与全周期及测试相关文档输出。</p>
+          </div>
+        </div>
+        <div class="cap-row" data-reveal style="--d:60ms">
+          <span class="cap-num">02</span>
+          <div>
+            <h4>测试环境部署与维护能力</h4>
+            <p>面向不同平台与开发人员并行部署测试执行环境，维护测试服务器及平台，配合资产管理工作。</p>
+          </div>
+        </div>
+        <div class="cap-row" data-reveal style="--d:120ms">
+          <span class="cap-num">03</span>
+          <div>
+            <h4>软件测试与质量保障能力</h4>
+            <p>测试用例设计、全量测试执行、缺陷定位分析与规范化跟踪闭环，并开展测试工具验证与选型。</p>
+          </div>
+        </div>
+        <div class="cap-row" data-reveal style="--d:180ms">
+          <span class="cap-num">04</span>
+          <div>
+            <h4>项目验收与交付支撑能力</h4>
+            <p>配合项目管理、销售等同事完成验收验证与争议问题核验，输出测试报告、验收报告等交付文档。</p>
+          </div>
+        </div>
+        <div class="cap-row" data-reveal style="--d:240ms">
+          <span class="cap-num">05</span>
+          <div>
+            <h4>AI 测试应用与智能化探索能力</h4>
+            <p>配合师傅探索 AI 大模型在测试中的应用，参与 AI 自动化测试平台开发。</p>
+          </div>
+        </div>
+        <div class="cap-row" data-reveal style="--d:300ms">
+          <span class="cap-num">06</span>
+          <div>
+            <h4>网络基础与靶场环境技术能力</h4>
+            <p>学习服务器内网配置、虚拟化网络、靶场环境与二三层交换等知识，持续拓宽底层技术储备。</p>
+          </div>
+        </div>
+        <p class="cap-note" data-reveal>六个维度相互协同，共同支撑项目全周期工作，体现的不是单一的软件测试执行能力，而是「测试本职 + 项目支撑 + AI 拓展」的综合能力结构。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第五部分：AI 测试实践专题 ==================== -->
+<section class="section" id="ai">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div class="sec-index"><span class="sec-num">05</span><span class="sec-kicker">AI PRACTICE</span><span class="sec-bar"></span></div>
+      <h2 class="sec-title">AI 测试实践专题</h2>
+      <p class="sec-sub">配合师傅探索 AI 大模型在测试质量与效率场景中的应用，围绕测试工作链路尝试多个 AI 实践场景，并持续学习相关新技术方向。</p>
+    </div>
+
+    <div class="ai-panel" data-reveal>
+      <div class="ai-grid">
+        <!-- 左：AI 测试应用场景流程 -->
+        <div>
+          <div class="ai-col-head">
+            <h3>AI 测试应用场景流程</h3>
+            <span class="ai-chip">原文提及的实践场景</span>
+          </div>
+          <div class="ai-flow">
+            <div class="ai-step">
+              <span class="ai-step-no">01</span>
+              <div>
+                <h4>需求解析</h4>
+                <p>基于 AI 大模型的需求解析场景</p>
+              </div>
+              <span class="ai-state">实践场景</span>
+            </div>
+            <div class="ai-arrow" aria-hidden="true"><svg class="ico"><use href="#i-chevron-down"/></svg></div>
+            <div class="ai-step">
+              <span class="ai-step-no">02</span>
+              <div>
+                <h4>测试用例自动化生成</h4>
+                <p>基于 AI 大模型的测试用例自动化生成</p>
+              </div>
+              <span class="ai-state">实践场景</span>
+            </div>
+            <div class="ai-arrow" aria-hidden="true"><svg class="ico"><use href="#i-chevron-down"/></svg></div>
+            <div class="ai-step">
+              <span class="ai-step-no">03</span>
+              <div>
+                <h4>测试数据智能化构造</h4>
+                <p>面向测试数据的智能化构造</p>
+              </div>
+              <span class="ai-state">实践场景</span>
+            </div>
+            <div class="ai-arrow" aria-hidden="true"><svg class="ico"><use href="#i-chevron-down"/></svg></div>
+            <div class="ai-step is-bridge">
+              <span class="ai-step-no">04</span>
+              <div>
+                <h4>测试执行与质量验证</h4>
+                <p>流程衔接环节，串联用例、数据与报告输出</p>
+              </div>
+              <span class="ai-state">衔接节点</span>
+            </div>
+            <div class="ai-arrow" aria-hidden="true"><svg class="ico"><use href="#i-chevron-down"/></svg></div>
+            <div class="ai-step">
+              <span class="ai-step-no">05</span>
+              <div>
+                <h4>AI 测试报告自动化输出</h4>
+                <p>基于 AI 大模型的测试报告自动化输出</p>
+              </div>
+              <span class="ai-state">实践场景</span>
+            </div>
+          </div>
+          <p class="ai-foot"><b>说明：</b>「测试执行与质量验证」仅作为流程衔接节点呈现，不代表原文已实现的 AI 自动执行能力；其余场景为原文提及的 AI 实践应用方向，相关能力仍在持续探索与完善中。</p>
+        </div>
+
+        <!-- 右：AI 技术探索区域 -->
+        <div>
+          <div class="ai-col-head">
+            <h3>AI 技术探索方向</h3>
+            <span class="ai-chip is-warm">持续学习 · 尝试推进</span>
+          </div>
+          <div class="ai-explore">
+            <div class="ai-item">
+              <span class="ai-item-ico"><svg class="ico"><use href="#i-ai"/></svg></span>
+              <div>
+                <h4>AI 大模型测试应用探索</h4>
+                <p>配合师傅深入探索 AI 大模型在测试质量与效率场景中的应用。</p>
+              </div>
+            </div>
+            <div class="ai-item">
+              <span class="ai-item-ico"><svg class="ico"><use href="#i-monitor"/></svg></span>
+              <div>
+                <h4>AI 自动化测试平台开发</h4>
+                <p>参与 AI 自动化测试平台的开发工作。</p>
+              </div>
+            </div>
+            <div class="ai-item">
+              <span class="ai-item-ico"><svg class="ico"><use href="#i-book"/></svg></span>
+              <div>
+                <h4>QA_SKILLS 开源测试技能整理</h4>
+                <p>结合 AI 整理开源的测试 Skills（QA_SKILLS）。</p>
+              </div>
+            </div>
+            <div class="ai-item">
+              <span class="ai-item-ico"><svg class="ico"><use href="#i-agent"/></svg></span>
+              <div>
+                <h4>Agent-MCP 协议调用学习</h4>
+                <p>学习测试 Agent-MCP 协议调用等新实现方式。</p>
+              </div>
+            </div>
+            <div class="ai-item">
+              <span class="ai-item-ico"><svg class="ico"><use href="#i-layers"/></svg></span>
+              <div>
+                <h4>智能化测试体系建设探索</h4>
+                <p>尝试搭建智能化测试体系，目前处于探索与尝试阶段。</p>
+              </div>
+            </div>
+          </div>
+          <p class="ai-foot">以上方向处于学习、探索与尝试阶段，尚在持续完善中，不代表已全面建成的成熟产品或完整体系。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第六部分：未来职业发展规划 ==================== -->
+<section class="section" id="career">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div class="sec-index"><span class="sec-num">06</span><span class="sec-kicker">CAREER PLAN</span><span class="sec-bar"></span></div>
+      <h2 class="sec-title">未来职业发展规划</h2>
+      <p class="sec-sub">以做好本职软件测试工作为基础，围绕「近期能力强化 → 项目独立支撑 → AI 技术深化」的成长路线，明确三个重点发展方向。</p>
+    </div>
+
+    <div class="plan-ribbon" data-reveal>
+      <span class="ribbon-step"><i>1</i>近期能力强化</span>
+      <span class="ribbon-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span>
+      <span class="ribbon-step"><i>2</i>项目独立支撑</span>
+      <span class="ribbon-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span>
+      <span class="ribbon-step"><i>3</i>AI 技术深化</span>
+    </div>
+
+    <div class="plan-grid">
+      <!-- 方向一 -->
+      <article class="plan-card" data-reveal style="--d:0ms">
+        <div class="plan-head">
+          <div class="plan-meta">
+            <span class="plan-badge">方向一</span>
+            <span class="plan-phase">近期能力强化 · 项目独立支撑</span>
+          </div>
+          <span class="plan-ico"><svg class="ico"><use href="#i-target"/></svg></span>
+        </div>
+        <h3>深耕项目全流程，提升独立支撑能力</h3>
+        <ul class="plan-list">
+          <li>以做好本职软件测试工作为基础</li>
+          <li>未来计划全力投入负责项目的中后期</li>
+          <li>深入参与<b>测试、部署、交付、维护</b>整个工作流</li>
+          <li>增加甲方及客户现场场景的接触机会</li>
+          <li>丰富项目实操履历，提高交流意识及表达能力</li>
+          <li>深入掌握核心项目，做到完全掌握并具备独立支撑能力</li>
+        </ul>
+        <div class="plan-goal">
+          <span>核心目标</span>
+          <p>从测试执行参与者，逐步向具备项目全流程支撑能力的综合型技术人员发展。</p>
+        </div>
+      </article>
+
+      <!-- 方向二 -->
+      <article class="plan-card" data-reveal style="--d:80ms">
+        <div class="plan-head">
+          <div class="plan-meta">
+            <span class="plan-badge">方向二</span>
+            <span class="plan-phase">拓宽项目能力 · 强化现场支撑</span>
+          </div>
+          <span class="plan-ico"><svg class="ico"><use href="#i-net"/></svg></span>
+        </div>
+        <h3>加强靶场底层业务与现场维护能力</h3>
+        <ul class="plan-list">
+          <li>向师傅请教自身技能欠缺的地方</li>
+          <li>深入掌握靶场底层实际业务应用</li>
+          <li>协助师傅参与项目外出所需的维护工作</li>
+          <li>增加现场问题处理与应变能力</li>
+        </ul>
+        <div class="plan-goal">
+          <span>核心目标</span>
+          <p>加强靶场底层业务理解，提升项目现场维护及问题应变能力。</p>
+        </div>
+      </article>
+
+      <!-- 方向三 -->
+      <article class="plan-card" data-reveal style="--d:160ms">
+        <div class="plan-head">
+          <div class="plan-meta">
+            <span class="plan-badge">方向三</span>
+            <span class="plan-phase">AI 技术深化 · 效率提升</span>
+          </div>
+          <span class="plan-ico"><svg class="ico"><use href="#i-ai"/></svg></span>
+        </div>
+        <h3>持续深化 AI 实际应用能力</h3>
+        <ul class="plan-list">
+          <li>持续学习 AI 实际应用能力</li>
+          <li>深入学习和调研适合的 Agent 框架，择优选用</li>
+          <li>学习搭建自身的 AI 工作流产品</li>
+          <li>加强 AI 测试平台的实际应用能力</li>
+          <li>尝试搭建测试团队 AI 知识库，通过检索、调用成型的可复用资料为测试工作提供支持</li>
+          <li>从测试层面提升工作效率，优化整个项目研发周期</li>
+        </ul>
+        <div class="plan-goal">
+          <span>核心目标</span>
+          <p>探索 AI 在测试团队中的实际应用，逐步推动测试知识复用和测试工作效率提升。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 第七部分：职业成长路线总结 ==================== -->
+<section class="section" id="growth">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div class="sec-index"><span class="sec-num">07</span><span class="sec-kicker">GROWTH PATH</span><span class="sec-bar"></span>
+        <span class="sec-hint"><svg class="ico"><use href="#i-click"/></svg>点击阶段可切换重点</span>
+      </div>
+      <h2 class="sec-title">职业成长路线总结</h2>
+      <p class="sec-sub">将职业发展规划整合为一条清晰的成长路径：从夯实本职能力出发，逐步拓宽项目能力、提升独立支撑能力，最终深化 AI 测试能力。</p>
+    </div>
+
+    <div class="roadmap" data-reveal>
+      <span class="road-line" aria-hidden="true"></span>
+      <div class="road-grid">
+        <button class="road-item is-active" type="button" aria-pressed="true"
+          data-caption="当前重点：夯实本职能力 —— 软件测试基本功、需求理解、测试用例设计、缺陷分析。">
+          <span class="road-dot" aria-hidden="true"></span>
+          <span class="road-phase">第一阶段</span>
+          <span class="road-title">夯实本职能力</span>
+          <span class="road-desc">软件测试基本功、需求理解、测试用例设计、缺陷分析。</span>
+          <span class="road-layer">本职工作能力</span>
+        </button>
+        <button class="road-item" type="button" aria-pressed="false"
+          data-caption="当前重点：拓宽项目能力 —— 环境部署、服务器维护、靶场底层业务、项目验收与交付。">
+          <span class="road-dot" aria-hidden="true"></span>
+          <span class="road-phase">第二阶段</span>
+          <span class="road-title">拓宽项目能力</span>
+          <span class="road-desc">环境部署、服务器维护、靶场底层业务、项目验收与交付。</span>
+          <span class="road-layer">项目综合支撑能力</span>
+        </button>
+        <button class="road-item" type="button" aria-pressed="false"
+          data-caption="当前重点：提升独立支撑能力 —— 深入掌握核心项目，参与客户现场工作，提升综合沟通与现场应变能力。">
+          <span class="road-dot" aria-hidden="true"></span>
+          <span class="road-phase">第三阶段</span>
+          <span class="road-title">提升独立支撑能力</span>
+          <span class="road-desc">深入掌握核心项目，参与客户现场工作，提升综合沟通与现场应变能力。</span>
+          <span class="road-layer">项目综合支撑能力</span>
+        </button>
+        <button class="road-item" type="button" aria-pressed="false"
+          data-caption="当前重点：深化 AI 测试能力 —— Agent 框架、AI 工作流、AI 测试平台、测试团队知识库。">
+          <span class="road-dot" aria-hidden="true"></span>
+          <span class="road-phase">第四阶段</span>
+          <span class="road-title">深化 AI 测试能力</span>
+          <span class="road-desc">Agent 框架、AI 工作流、AI 测试平台、测试团队知识库。</span>
+          <span class="road-layer">AI 技术拓展能力</span>
+        </button>
+      </div>
+      <p class="road-caption" aria-live="polite">
+        <svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>
+        <span id="roadCaption">当前重点：夯实本职能力 —— 软件测试基本功、需求理解、测试用例设计、缺陷分析。</span>
+      </p>
+    </div>
+
+    <p class="sec-note">以上四个阶段是对未来成长方向的逻辑归纳，不包含具体年份、月份、完成期限或量化考核指标。</p>
+  </div>
+</section>
+
+<!-- ==================== 第八部分：汇报结束语 ==================== -->
+<div class="closing-wrap">
+  <div class="container">
+    <section class="closing" aria-label="汇报结束语" data-reveal>
+      <span class="closing-eyebrow">汇报总结</span>
+      <h2>立足测试本职，拓展项目能力，探索 AI 赋能。</h2>
+      <p class="closing-text">以软件测试质量保障为基础，以项目全流程支撑能力为发展方向，以 AI 技术在测试领域的实际应用为持续探索目标，不断拓宽技术边界，提升综合项目支撑能力。</p>
+      <div class="closing-pillars">
+        <span class="pillar"><svg class="ico"><use href="#i-shield"/></svg>软件测试质量保障</span>
+        <span class="pillar"><svg class="ico"><use href="#i-layers"/></svg>项目全流程支撑</span>
+        <span class="pillar"><svg class="ico"><use href="#i-ai"/></svg>AI 实际应用探索</span>
+      </div>
+      <div class="closing-foot">
+        <span>汇报人 <b>张晨阳</b></span>
+        <i aria-hidden="true"></i>
+        <span>软件测试工程师</span>
+        <i aria-hidden="true"></i>
+        <span>项目职能与职业发展规划</span>
+      </div>
+    </section>
+  </div>
+</div>
+
+</main>
+
+<!-- 回到顶部 -->
+<button class="back-top" id="backTop" type="button" aria-label="回到页面顶部">
+  <svg class="ico"><use href="#i-arrow-up"/></svg>
+</button>
+
+<!-- 演示模式下的悬浮控制条 -->
+<div class="present-dock" id="presentDock" aria-label="演示模式控制">
+  <button class="btn btn-ghost" type="button" data-print>
+    <svg class="ico"><use href="#i-printer"/></svg><span>打印 / 导出 PDF</span>
+  </button>
+  <button class="btn btn-primary" id="btnExitPresent" type="button">
+    <svg class="ico"><use href="#i-close"/></svg><span>退出演示（Esc）</span>
+  </button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var docEl = document.documentElement;
+  docEl.classList.add('js');
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- 滚动渐入 ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    revealEls.forEach(function (el) { revealer.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ---------- 导航高亮（滚动侦测） ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var spySections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function setActive(id) {
+    navLinks.forEach(function (a) {
+      a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && entry.target.id) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    spySections.forEach(function (sec) { if (sec) spy.observe(sec); });
+  }
+
+  /* ---------- 回到顶部 ---------- */
+  var backTop = document.getElementById('backTop');
+  function syncBackTop() {
+    var y = window.pageYOffset || docEl.scrollTop || 0;
+    backTop.classList.toggle('is-show', y > 480);
+  }
+  window.addEventListener('scroll', syncBackTop, { passive: true });
+  syncBackTop();
+  backTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- 演示 / 汇报模式 ---------- */
+  var body = document.body;
+  var btnPresent = document.getElementById('btnPresent');
+  var btnExitPresent = document.getElementById('btnExitPresent');
+  function setPresent(on) {
+    body.classList.toggle('present', on);
+    btnPresent.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btnPresent.querySelector('span').textContent = on ? '退出演示' : '演示模式';
+    if (on) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }
+  btnPresent.addEventListener('click', function () {
+    setPresent(!body.classList.contains('present'));
+  });
+  btnExitPresent.addEventListener('click', function () { setPresent(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('present')) setPresent(false);
+  });
+
+  /* ---------- 打印 / 导出 PDF ---------- */
+  Array.prototype.slice.call(document.querySelectorAll('[data-print]')).forEach(function (btn) {
+    btn.addEventListener('click', function () { window.print(); });
+  });
+  window.addEventListener('beforeprint', function () {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  });
+
+  /* ---------- 职业成长路线：阶段切换 ---------- */
+  var roadItems = Array.prototype.slice.call(document.querySelectorAll('.road-item'));
+  roadItems.forEach(function (item, idx) {
+    item.addEventListener('click', function () {
+      roadItems.forEach(function (other) {
+        other.classList.remove('is-active');
+        other.setAttribute('aria-pressed', 'false');
+      });
+      item.classList.add('is-active');
+      item.setAttribute('aria-pressed', 'true');
+      var cap = document.getElementById('roadCaption');
+      if (cap && item.dataset.caption) cap.textContent = item.dataset.caption;
+    });
+    item.addEventListener('mouseenter', function () {
+      /* 悬停时仅做轻微视觉提示，由 CSS 处理 */
+    });
+  });
+})();
+</script>
+</body>
+</html>
