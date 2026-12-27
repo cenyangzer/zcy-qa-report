@@ -249,16 +249,16 @@ html:not(.js) .sec-hint{display:none}
 /* ============================================================
    5. 第二部分：项目全周期职能概览
    ============================================================ */
-.lifecycle{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;position:relative}
+.lifecycle{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
 .life-node{
-  position:relative;display:flex;flex-direction:column;min-height:286px;
-  padding:22px 20px 20px;border-radius:16px;background:var(--card);
+  position:relative;display:flex;flex-direction:column;min-height:300px;
+  padding:20px 17px 18px;border-radius:16px;background:var(--card);
   border:1px solid var(--line-soft);box-shadow:var(--shadow-sm);
   transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
 }
 .life-node:hover{transform:translateY(-5px);border-color:var(--primary-200);box-shadow:var(--shadow-md)}
 .life-node:not(:last-child)::after{
-  content:"";position:absolute;top:46px;right:-13px;width:8px;height:8px;z-index:2;
+  content:"";position:absolute;top:44px;right:-11px;width:8px;height:8px;z-index:2;
   border-top:2px solid var(--primary-light);border-right:2px solid var(--primary-light);
   transform:rotate(45deg);
 }
@@ -269,8 +269,8 @@ html:not(.js) .sec-hint{display:none}
 }
 .life-ico svg{width:23px;height:23px}
 .life-step{font-size:26px;font-weight:800;letter-spacing:.02em;color:#D9E6FA;line-height:1}
-.life-node h3{font-size:16.5px;font-weight:700;line-height:1.45;color:#0F172A;margin-bottom:9px}
-.life-node p{font-size:13px;line-height:1.8;color:var(--text-2)}
+.life-node h3{font-size:15.5px;font-weight:700;line-height:1.45;color:#0F172A;margin-bottom:8px}
+.life-node p{font-size:12.5px;line-height:1.75;color:var(--text-2)}
 .life-role{
   margin-top:auto;padding-top:14px;
 }
@@ -633,6 +633,30 @@ html:not(.js) .sec-hint{display:none}
 .closing-foot b{color:#fff;font-weight:700;letter-spacing:.08em}
 .closing-foot i{width:1px;height:14px;background:rgba(255,255,255,.25);font-style:normal}
 
+
+/* ============================================================
+   11-B. 项目参与时间线
+   ============================================================ */
+.proj-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.proj-chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:600;color:#24405F;background:#F6FAFF;border:1px solid #DCEBFF}
+.proj-chip i{width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.tl-wrap{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden}
+.tl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.8px}
+.tl col.c1{width:86px}
+.tl col.c2{width:29%}
+.tl col.c3{width:22%}
+.tl col.c4{width:23%}
+.tl thead th{padding:13px 14px;text-align:left;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#33507A;background:#F5F9FF;border-bottom:1px solid #DDE9FA}
+.tl tbody td{padding:12px 14px;vertical-align:top;line-height:1.62;color:#334155;border-bottom:1px solid var(--line-soft)}
+.tl tbody tr:last-child td{border-bottom:none}
+.tl tbody tr:hover td{background:#FAFCFF}
+.tl td.m{font-weight:800;color:var(--primary-deep);background:#FBFDFF;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tli{position:relative;padding-left:10px;margin-bottom:3px}
+.tli:last-child{margin-bottom:0}
+.tli::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;border-radius:50%;background:#9DBBE6}
+.tl td.none{color:var(--text-3)}
+.tl tr.gap td{background:#FAFBFC;color:var(--text-2);font-size:12.5px;text-align:center;padding:9px 14px;letter-spacing:.04em}
+
 /* ============================================================
    12. 悬浮控件：回到顶部 / 演示控制
    ============================================================ */
@@ -666,7 +690,7 @@ body.present .back-top{right:24px;bottom:24px}
    14. 响应式适配（桌面优先，兼顾较小屏幕）
    ============================================================ */
 @media (max-width:1320px){
-  .nav a{padding:9px 8px;font-size:13px}
+  .nav a{padding:9px 7px;font-size:12.5px}
   .topbar-inner{gap:14px}
 }
 @media (max-width:1180px){
@@ -680,6 +704,8 @@ body.present .back-top{right:24px;bottom:24px}
 @media (max-width:1040px){
   .lifecycle{grid-template-columns:repeat(2,minmax(0,1fr))}
   .life-node:not(:last-child)::after{display:none}
+  .tl-wrap{overflow-x:auto}
+  .tl{min-width:820px}
   .mod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .plan-grid{grid-template-columns:1fr}
   .road-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}
@@ -718,7 +744,7 @@ body.present .back-top{right:24px;bottom:24px}
   .hero-main{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:28px}
   .hero-layers{grid-template-columns:1fr auto 1fr auto 1fr;gap:10px}
   .layer-arrow{display:grid}
-  .lifecycle{grid-template-columns:repeat(5,minmax(0,1fr));break-inside:avoid;page-break-inside:avoid}
+  .lifecycle{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;break-inside:avoid;page-break-inside:avoid}
   .life-node:not(:last-child)::after{display:block}
   .mod-grid{grid-template-columns:repeat(3,minmax(0,1fr));break-inside:avoid;page-break-inside:avoid}
   .plan-grid{grid-template-columns:repeat(3,minmax(0,1fr));break-inside:avoid;page-break-inside:avoid}
@@ -751,15 +777,22 @@ body.present .back-top{right:24px;bottom:24px}
   .sec-title{font-size:23px}
   .sec-sub{font-size:12.5px;margin-top:6px}
   .sec-note{font-size:10.5px;margin-top:8px}
-  .lifecycle{gap:10px}
-  .life-node{min-height:0;padding:14px 13px 13px;border-radius:12px;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
-  .life-node:not(:last-child)::after{right:-8px}
+  .proj-chips{gap:6px;margin-bottom:3mm}
+  .proj-chip{height:24px;font-size:8.5pt;padding:0 9px}
+  .tl-wrap{overflow:visible;box-shadow:none}
+  .tl{font-size:8pt;min-width:0}
+  .tl thead th{padding:2.4mm 3mm;font-size:8pt}
+  .tl tbody td{padding:2.2mm 3mm}
+  .tl tr{break-inside:avoid;page-break-inside:avoid}
+  .tl thead{display:table-header-group}
+  .life-node{min-height:0;padding:12px 10px 11px;border-radius:12px;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .life-node:not(:last-child)::after{right:-7px}
   .life-top{margin-bottom:9px}
   .life-ico{width:36px;height:36px;border-radius:10px}
   .life-ico svg{width:18px;height:18px}
   .life-step{font-size:20px}
-  .life-node h3{font-size:13.5px;margin-bottom:5px}
-  .life-node p{font-size:10.5px;line-height:1.65}
+  .life-node h3{font-size:12px;margin-bottom:4px}
+  .life-node p{font-size:9.5px;line-height:1.6}
   .life-role{padding-top:9px}
   .life-role span{font-size:10px;padding:3px 8px}
   .mod-grid{gap:12px}
@@ -883,6 +916,7 @@ body.present .back-top{right:24px;bottom:24px}
     </a>
     <nav class="nav" aria-label="页面章节导航">
       <a href="#top">概览</a>
+      <a href="#timeline">时间线</a>
       <a href="#lifecycle">全周期职能</a>
       <a href="#functions">核心职能</a>
       <a href="#capability">能力结构</a>
@@ -910,11 +944,12 @@ body.present .back-top{right:24px;bottom:24px}
         <span class="hero-eyebrow"><span class="pulse-dot"></span>岗位职能汇报 · 职业发展规划</span>
         <h1>软件测试工程师</h1>
         <p class="hero-theme">项目职能与职业发展规划</p>
-        <p class="hero-tagline">从项目全周期参与，到测试交付独立支撑，再到 AI 测试体系建设。</p>
-        <p class="hero-summary">围绕项目全生命周期，逐步形成需求理解、测试执行、环境部署、交付支撑及 AI 测试实践相结合的综合工作能力。</p>
+        <p class="hero-tagline">从上手新项目到项目最终验收成功交付。</p>
+        <p class="hero-summary">2025 年 7 月 28 日入职以来，参与 HTHT、GFKD、HB、XT、GZ、XGD、项目管理平台、水科院测试靶场、字节智能体赛事系统、安全评估等项目的软件测试、环境部署与交付文档输出，并持续开展 AI 测试实践探索。</p>
         <div class="hero-meta">
           <div class="meta-item"><span>汇报人</span><b>张晨阳</b></div>
           <div class="meta-item"><span>岗 位</span><b>软件测试工程师</b></div>
+          <div class="meta-item"><span>项目参与</span><b>2025.07.28 至今</b></div>
         </div>
       </div>
 
@@ -963,7 +998,7 @@ body.present .back-top{right:24px;bottom:24px}
         <span class="layer-tag">第一层</span>
         <div>
           <b>本职工作能力</b>
-          <small>需求分析 · 测试执行 · 缺陷定位 · 质量保障</small>
+          <small>需求理解 · 用例设计 · 功能/集成/回归测试 · 缺陷闭环</small>
         </div>
       </div>
       <span class="layer-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span>
@@ -971,7 +1006,7 @@ body.present .back-top{right:24px;bottom:24px}
         <span class="layer-tag">第二层</span>
         <div>
           <b>项目综合支撑能力</b>
-          <small>环境部署 · 服务器维护 · 靶场网络 · 验收交付 · 现场维护</small>
+          <small>环境部署 · 服务器与网络配置 · 靶场平台部署 · 交付文档</small>
         </div>
       </div>
       <span class="layer-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span>
@@ -979,20 +1014,172 @@ body.present .back-top{right:24px;bottom:24px}
         <span class="layer-tag">第三层</span>
         <div>
           <b>AI 技术拓展能力</b>
-          <small>AI 自动化测试 · Agent · MCP · 测试 Skills · AI 工作流与知识库</small>
+          <small>AI 测试场景实践 · 测试 Skills · 多 Agent 尝试 · Agent-MCP 学习</small>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== 第二部分：项目全周期职能概览 ==================== -->
+<!-- ==================== 第二部分：项目参与时间线 ==================== -->
+<section class="section" id="timeline">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div class="sec-index"><span class="sec-num">02</span><span class="sec-kicker">PROJECT TIMELINE</span><span class="sec-bar"></span></div>
+      <h2 class="sec-title">项目参与时间线</h2>
+      <p class="sec-sub">2025 年 8 月至 2026 年 12 月，按「软件测试 / 项目部署 / 项目交付 / 其他工作」四类逐月记录实际参与的项目与产出，内容依据文档「项目参与时间线梳理」整理。</p>
+    </div>
+
+    <div class="proj-chips" data-reveal aria-label="参与项目">
+      <span class="proj-chip"><i></i>HTHT</span>
+      <span class="proj-chip"><i></i>GFKD</span>
+      <span class="proj-chip"><i></i>项目管理平台</span>
+      <span class="proj-chip"><i></i>XT</span>
+      <span class="proj-chip"><i></i>GZ</span>
+      <span class="proj-chip"><i></i>HB</span>
+      <span class="proj-chip"><i></i>XT 迭代研发</span>
+      <span class="proj-chip"><i></i>XGD 攻击路径</span>
+      <span class="proj-chip"><i></i>水科院测试靶场</span>
+      <span class="proj-chip"><i></i>字节智能体赛事系统</span>
+      <span class="proj-chip"><i></i>安全评估项目</span>
+      <span class="proj-chip"><i></i>CQ 网络安防训练平台</span>
+      <span class="proj-chip"><i></i>LX 竞赛平台</span>
+    </div>
+
+    <div class="tl-wrap" data-reveal>
+      <table class="tl">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col></colgroup>
+        <thead>
+          <tr><th>月份</th><th>软件测试</th><th>项目部署</th><th>项目交付</th><th>其他工作</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="m">2025.08</td>
+            <td><div class="tli">HTHT 项目熟悉；功能模块用例设计编写输出；缺陷提交与回归验证</div></td>
+            <td><div class="tli">CentOS 7 系统安装；源码安装 Python 3.9 编译环境；部署 MySQL 8</div></td>
+            <td><div class="tli">参与 htht 系统验收测试细则编写输出（考核评估、攻防训练平台管理子系统）</div></td>
+            <td><div class="tli">htht 全端功能点梳理与关系网图谱绘制；JMeter 脚本编写调试执行；Linux 技术学习</div></td>
+          </tr>
+          <tr>
+            <td class="m">2025.09</td>
+            <td><div class="tli">HTHT 考核评估用例梳理与执行</div><div class="tli">GFKD 平台需求熟悉，测试介入功能验证测试</div></td>
+            <td><div class="tli">学习 GFKD 测试环境部署及维护技术</div></td>
+            <td><div class="tli none">—</div></td>
+            <td><div class="tli">gfkd 仿真支撑子模块联系要点梳理输出 + 图谱绘制</div></td>
+          </tr>
+          <tr>
+            <td class="m">2025.10</td>
+            <td><div class="tli">GFKD 项目前后台集成测试用例设计；核心装备模块集成测试</div></td>
+            <td><div class="tli">配合完成服务器操作系统重置</div></td>
+            <td><div class="tli">gfkd 用户操作手册；gfkd 验收测试报告编写输出</div></td>
+            <td><div class="tli none">—</div></td>
+          </tr>
+          <tr>
+            <td class="m">2025.11</td>
+            <td><div class="tli">GFKD 装备可信度实验测试</div><div class="tli">HTHT 新需求熟悉，新功能项验证测试及缺陷整体回归</div></td>
+            <td><div class="tli">服务器网络配置、IP 配置学习及实际应用</div></td>
+            <td><div class="tli">gfkd 测试大纲 + 平台装备可信度测试过程记录文件终版（配合编写输出）</div></td>
+            <td><div class="tli none">—</div></td>
+          </tr>
+          <tr>
+            <td class="m">2025.12</td>
+            <td><div class="tli">HTHT 127/201 平台应急演练、资源中心和 AI 助教核心功能测试、流程测试</div></td>
+            <td><div class="tli">9 台服务器格式化重置；gfkd 项目部署配合学习；kbs、sso 按 README.md 部署</div></td>
+            <td><div class="tli">htht 项目测试细则、测试报告、测试大纲（配合师傅编写输出）</div></td>
+            <td><div class="tli none">—</div></td>
+          </tr>
+          <tr>
+            <td class="m">2026.01</td>
+            <td><div class="tli">127 HTHT 新功能需求测试；用户/管理双端集成测试；缺陷提单与回归；对应问题沟通</div></td>
+            <td><div class="tli none">—</div></td>
+            <td><div class="tli none">—</div></td>
+            <td><div class="tli none">—</div></td>
+          </tr>
+          <tr>
+            <td class="m">2026.02</td>
+            <td><div class="tli">XT 竞赛系统功能测试、前后台集成测试、CTF 竞赛核心流程测试；缺陷提单 180+、Bug 回归 150+</div></td>
+            <td><div class="tli">201 测试环境项目管理平台部署及维护</div></td>
+            <td><div class="tli none">—</div></td>
+            <td><div class="tli none">—</div></td>
+          </tr>
+          <tr>
+            <td class="m">2026.03</td>
+            <td><div class="tli">项目管理平台前后台功能测试、集成测试、缺陷提单及回归测试 50+</div></td>
+            <td><div class="tli">201:8005 项目管理平台正式环境部署实操</div></td>
+            <td><div class="tli">配合师傅完成 GZ 项目集成测试报告相关模块内容编写输出</div></td>
+            <td><div class="tli none">—</div></td>
+          </tr>
+          <tr>
+            <td class="m">2026.04</td>
+            <td><div class="tli">HB 项目需求熟悉；功能模块结构梳理及核心功能配合整理</div></td>
+            <td><div class="tli none">—</div></td>
+            <td><div class="tli">HB 项目指标响应文件配合编写并输出最终版</div></td>
+            <td><div class="tli none">—</div></td>
+          </tr>
+          <tr>
+            <td class="m">2026.05</td>
+            <td><div class="tli">HB 指标拆分测试，资源管理、系统管理、底层靶场测试；GZ 项目禅道缺陷整体回归测试；XGD 攻击路径平台核心功能测试（提单 85+）；行业表测试项设计</div></td>
+            <td><div class="tli">XGD 攻击路径项目平台 201 测试环境部署</div></td>
+            <td><div class="tli none">—</div></td>
+            <td><div class="tli">codex 等多 Agent 框架介入 UI 自动化测试尝试；测试 prompt、QA-TEST skill 调整优化并输出反馈</div></td>
+          </tr>
+          <tr class="gap"><td colspan="5">2026.06　文档未记录相关工作，未纳入</td></tr>
+          <tr>
+            <td class="m">2026.07</td>
+            <td><div class="tli">HB 演练平台系统功能/集成测试（演练管理）；接口性能测试（前台成果提交）；多角色完整演练业务流程测试；禅道整体回归 Bug 240+</div></td>
+            <td><div class="tli">HB 线上平台 VPN 及探针部署集成</div></td>
+            <td><div class="tli">HB 项目操作手册终版、前台红蓝成员操作手册终版、系统功能验证文档终版</div></td>
+            <td><div class="tli">达梦数据库初步了解与本地安装应用；MySQL 数据库迁移技术向师傅学习实践</div></td>
+          </tr>
+          <tr>
+            <td class="m">2026.08</td>
+            <td><div class="tli">HB 201 环境功能测试、前后台测试；成果上报、成果审核、审计管理子系统核心功能测试；禅道缺陷回归 330+</div><div class="tli">XT 系统迭代功能竞赛测试；安全实训集成测试；SECLOVER 官网功能测试；BZ 安全评估平台核心功能测试（提单 20+）</div></td>
+            <td><div class="tli none">—</div></td>
+            <td><div class="tli none">—</div></td>
+            <td><div class="tli">Web 自动化测试 Skill（Playwright + Cypress）；测试优化选型；开源工具/MCP 收集；与浩哥、军爷分享</div></td>
+          </tr>
+          <tr>
+            <td class="m">2026.09</td>
+            <td><div class="tli">XT2.0 竞赛问题处理（安全实训子系统，完整缺陷回归测试 50+）</div><div class="tli">水科院测试靶场集成 + 权限 + 系统 + 验收指标 + 8 个威胁模拟对抗指标测试</div></td>
+            <td><div class="tli">服务器重置 Debian 12 安装及网络配置</div></td>
+            <td><div class="tli none">—</div></td>
+            <td><div class="tli">qa-skills（11 个独立技能 + 共享知识库 + 类型决策矩阵）；copilot agent 验证测试通过；初版部署能力文档与师傅分享</div></td>
+          </tr>
+          <tr>
+            <td class="m">2026.10</td>
+            <td><div class="tli">水科院整体性指标测试项配合；字节智能体竞赛平台测试配合</div></td>
+            <td><div class="tli">LX 竞赛平台 220 服务器部署运行</div></td>
+            <td><div class="tli">水科院用户操作手册、后台管理端操作手册、系统功能测试报告、新增指标测试报告及指标验证截图报告（交付销售同事）</div></td>
+            <td><div class="tli">内部攻防演练红队任务执行及攻防接触学习</div></td>
+          </tr>
+          <tr>
+            <td class="m">2026.11</td>
+            <td><div class="tli">字节比赛平台熟悉；智能体赛事系统核心功能 + 集成测试及缺陷提单回归</div></td>
+            <td><div class="tli">靶场虚拟化服务总结及后续部署笔记整理输出</div></td>
+            <td><div class="tli none">—</div></td>
+            <td><div class="tli">Grafana k6 深度调研及本地部署（127，2 轮测试）</div></td>
+          </tr>
+          <tr>
+            <td class="m">2026.12</td>
+            <td><div class="tli">XT3.0 教学新系统整体功能测试；资源中心子系统核心功能修改迭代项测试</div></td>
+            <td><div class="tli">底层靶场平台 203 麒麟操作系统原生部署及维护；靶场新网络服务更新和测试验证</div></td>
+            <td><div class="tli">CQ 网络安防训练平台概要设计说明书、详细设计说明书（独立依据指标文件编写输出）</div></td>
+            <td><div class="tli">参与 AI 自动化测试平台：基本需求沟通、DEMO 实现熟悉及后期规划；部署维护平台技术调研及初代需求沟通，确定研发方向</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-note">表中事项均来自文档时间线，未补充文档之外的项目或成果；2026 年 6 月文档未记录相关工作。</p>
+  </div>
+</section>
+
+<!-- ==================== 第三部分：项目全周期职能概览 ==================== -->
 <section class="section" id="lifecycle">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <div class="sec-index"><span class="sec-num">02</span><span class="sec-kicker">PROJECT LIFECYCLE</span><span class="sec-bar"></span></div>
+      <div class="sec-index"><span class="sec-num">03</span><span class="sec-kicker">PROJECT LIFECYCLE</span><span class="sec-bar"></span></div>
       <h2 class="sec-title">项目全周期职能概览</h2>
-      <p class="sec-sub">以项目全生命周期为主线，从新项目接手到最终验收交付，再到 AI 测试能力拓展，呈现五个阶段的主要工作职能。</p>
+      <p class="sec-sub">依据文档「项目职能」六项，按项目全周期呈现：需求评审、部署、软件测试、交付、AI 测试前瞻与技能拓宽。</p>
     </div>
 
     <div class="lifecycle">
@@ -1001,63 +1188,73 @@ body.present .back-top{right:24px;bottom:24px}
           <span class="life-ico"><svg class="ico"><use href="#i-doc"/></svg></span>
           <span class="life-step">01</span>
         </div>
-        <h3>需求评审与分析</h3>
-        <p>从需求评审阶段起全程参与项目，熟悉需求文档内容，配合概要设计、详细设计等前期支撑文档，参与项目全周期及测试相关文档输出。</p>
-        <div class="life-role"><span>需求理解 · 前期参与</span></div>
+        <h3>需求评审与设计支撑</h3>
+        <p>从需求评审阶段起参与项目，熟悉需求文档内容；配合系统概要设计、详细设计说明等前期支撑文档，参与项目全周期及测试相关文档输出。</p>
+        <div class="life-role"><span>需求理解 · 设计文档</span></div>
       </article>
 
-      <article class="life-node" data-reveal style="--d:70ms">
+      <article class="life-node" data-reveal style="--d:55ms">
         <div class="life-top">
           <span class="life-ico"><svg class="ico"><use href="#i-server"/></svg></span>
           <span class="life-step">02</span>
         </div>
-        <h3>测试环境部署与维护</h3>
-        <p>从实际服务器系统及部署要求出发，针对不同平台与开发人员并行开展测试执行环境部署，着重测试服务器及平台维护，配合完善资产管理。</p>
-        <div class="life-role"><span>环境部署 · 资产维护</span></div>
+        <h3>部署（重要）</h3>
+        <p>从实际服务器系统及部署要求出发，与开发人员并行开展测试执行环境部署；按项目完成 201 测试/正式环境、XGD 201 环境、HB 线上 VPN 与探针、LX 220、203 麒麟靶场部署。</p>
+        <div class="life-role"><span>系统安装 · 环境部署</span></div>
       </article>
 
-      <article class="life-node" data-reveal style="--d:140ms">
+      <article class="life-node" data-reveal style="--d:110ms">
         <div class="life-top">
           <span class="life-ico"><svg class="ico"><use href="#i-shield"/></svg></span>
           <span class="life-step">03</span>
         </div>
-        <h3>软件测试与质量保障</h3>
-        <p>依据需求评审梳理结果设计测试用例，执行全量软件测试流程，深入分析、定位缺陷并完成跟踪闭环，验证系统核心功能与质量。</p>
-        <div class="life-role"><span>用例设计 · 质量保障</span></div>
+        <h3>软件测试（本职）</h3>
+        <p>依据需求梳理设计测试用例，执行功能验证、前后台集成、回归、接口性能、权限与验收指标测试；深入分析定位缺陷，按规范流程完成跟踪闭环。</p>
+        <div class="life-role"><span>用例设计 · 缺陷闭环</span></div>
       </article>
 
-      <article class="life-node" data-reveal style="--d:210ms">
+      <article class="life-node" data-reveal style="--d:165ms">
         <div class="life-top">
           <span class="life-ico"><svg class="ico"><use href="#i-package"/></svg></span>
           <span class="life-step">04</span>
         </div>
-        <h3>项目验收与交付</h3>
-        <p>全力配合项目中后期验收交付场景，配合项目管理、销售等同事开展争议性问题核心验证，参与测试报告、验收报告等交付文档输出。</p>
-        <div class="life-role"><span>验收验证 · 交付支撑</span></div>
+        <h3>交付（重要）</h3>
+        <p>配合项目中后期验收交付，输出测试报告（功能 + 指标）、验收报告、测试大纲、操作手册、指标响应文件等交付文档；2026.10 水科院文档交付销售同事。</p>
+        <div class="life-role"><span>交付文档 · 验收支撑</span></div>
       </article>
 
-      <article class="life-node is-ai" data-reveal style="--d:280ms">
+      <article class="life-node is-ai" data-reveal style="--d:220ms">
         <div class="life-top">
           <span class="life-ico"><svg class="ico"><use href="#i-ai"/></svg></span>
           <span class="life-step">05</span>
         </div>
-        <h3>AI 测试探索与能力拓展</h3>
-        <p>配合师傅探索 AI 大模型在测试质量与效率场景中的应用，参与 AI 自动化测试平台开发，尝试搭建智能化测试体系并持续学习相关新实现。</p>
-        <div class="life-role"><span>前瞻探索 · 能力拓展</span></div>
+        <h3>AI 测试前瞻</h3>
+        <p>配合师傅了解 AI 大模型在测试质量与效率场景的应用；参与 AI 自动化测试平台需求沟通、DEMO 熟悉、部署维护平台技术调研与初代需求沟通；整理 QA_SKILLS，学习 Agent-MCP。</p>
+        <div class="life-role"><span>探索阶段 · 持续尝试</span></div>
+      </article>
+
+      <article class="life-node" data-reveal style="--d:275ms">
+        <div class="life-top">
+          <span class="life-ico"><svg class="ico"><use href="#i-net"/></svg></span>
+          <span class="life-step">06</span>
+        </div>
+        <h3>技能拓宽</h3>
+        <p>学习服务器内网与 IP 配置、靶场桥接/NAT/主机网络、虚拟机网络接入及虚拟化功能实现；落到 Debian 12 网络配置、203 靶场新网络服务更新与测试验证。</p>
+        <div class="life-role"><span>服务器网络 · 靶场虚拟化</span></div>
       </article>
     </div>
 
-    <p class="sec-note">以上五个阶段用于组织原文工作内容，呈现项目全周期中的主要职能分布，不代表严格的时间先后顺序；其中 AI 测试相关内容仍处于探索与尝试阶段。</p>
+    <p class="sec-note">以上六个阶段依据文档「项目职能」六项整理，用于组织工作内容，不代表严格的时间先后顺序；其中 AI 测试相关内容仍处于探索与尝试阶段。</p>
   </div>
 </section>
 
-<!-- ==================== 第三部分：核心工作职能深度展示 ==================== -->
+<!-- ==================== 第四部分：核心工作职能深度展示 ==================== -->
 <section class="section" id="functions">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <div class="sec-index"><span class="sec-num">03</span><span class="sec-kicker">CORE FUNCTIONS</span><span class="sec-bar"></span></div>
+      <div class="sec-index"><span class="sec-num">04</span><span class="sec-kicker">CORE FUNCTIONS</span><span class="sec-bar"></span></div>
       <h2 class="sec-title">核心工作职能深度展示</h2>
-      <p class="sec-sub">围绕项目实际工作，将岗位职能拆解为六个模块：从需求理解、环境部署、软件测试、验收交付，到 AI 测试探索与网络底层技能拓展。</p>
+      <p class="sec-sub">围绕项目实际工作，将岗位职能拆解为六个模块；每个模块均对应文档中的具体项目、时间与产出。</p>
     </div>
 
     <div class="mod-grid">
@@ -1067,16 +1264,17 @@ body.present .back-top{right:24px;bottom:24px}
           <span class="mod-ico"><svg class="ico"><use href="#i-doc"/></svg></span>
           <div>
             <div class="mod-idx-row"><span class="mod-idx">模块一</span></div>
-            <h3>需求分析与项目全周期参与</h3>
+            <h3>需求评审与项目全周期参与</h3>
           </div>
         </div>
         <ul class="mod-list">
-          <li>从需求评审阶段起就完全参与项目</li>
-          <li>熟悉需求文档内容，准确理解项目需求</li>
-          <li>配合项目前期系统概要设计、详细设计说明等支撑文档</li>
-          <li>积极参与项目全周期及测试相关文档输出</li>
+          <li>从需求评审阶段起参与项目，熟悉需求文档内容</li>
+          <li>配合系统概要设计、详细设计说明等前期支撑文档</li>
+          <li>参与项目全周期及测试相关文档输出</li>
+          <li>2026.04 完成 HB 项目需求熟悉、功能模块结构梳理及核心功能整理</li>
+          <li>2026.12 独立依据指标文件编写 CQ 平台概要设计、详细设计说明书</li>
         </ul>
-        <div class="mod-tags"><span>需求理解</span><span>前期参与</span><span>文档协作</span></div>
+        <div class="mod-tags"><span>需求理解</span><span>设计文档</span><span>文档输出</span></div>
       </article>
 
       <!-- 模块二 -->
@@ -1085,17 +1283,17 @@ body.present .back-top{right:24px;bottom:24px}
           <span class="mod-ico"><svg class="ico"><use href="#i-server"/></svg></span>
           <div>
             <div class="mod-idx-row"><span class="mod-idx">模块二</span></div>
-            <h3>测试环境部署与服务器维护</h3>
+            <h3>部署与环境搭建</h3>
           </div>
         </div>
         <ul class="mod-list">
-          <li>从实际服务器系统及部署要求出发</li>
-          <li>针对不同平台，与开发人员并行开展测试执行环境部署</li>
-          <li>着重开展测试服务器及平台的维护工作</li>
-          <li>配合师傅完善相关资产管理工作</li>
-          <li>确保整个项目周期内相关资产的稳定性</li>
+          <li>2025.08 CentOS 7 安装、源码安装 Python 3.9、部署 MySQL 8</li>
+          <li>2025.10 配合完成服务器操作系统重置；2025.12 9 台服务器格式化重置，kbs、sso 按 README.md 部署</li>
+          <li>2026.02 / 03 201 测试环境与 201:8005 项目管理平台正式环境部署</li>
+          <li>2026.05 XGD 攻击路径平台 201 测试环境部署；2026.07 HB 线上平台 VPN 及探针部署集成</li>
+          <li>2026.09 Debian 12 安装及网络配置；2026.10 LX 竞赛平台 220 服务器部署运行；2026.12 203 麒麟原生部署及维护</li>
         </ul>
-        <div class="mod-tags"><span>环境部署</span><span>服务器维护</span><span>资产管理</span></div>
+        <div class="mod-tags"><span>系统安装</span><span>环境部署</span><span>服务器配置</span><span>网络配置</span></div>
       </article>
 
       <!-- 模块三 -->
@@ -1108,13 +1306,14 @@ body.present .back-top{right:24px;bottom:24px}
           </div>
         </div>
         <ul class="mod-list">
-          <li>依据需求评审梳理结果开展测试用例设计</li>
-          <li>执行全量软件测试流程，保障系统稳定性、易用性及功能高可用性</li>
-          <li>深入分析、定位产品缺陷或问题，按照规范流程完成问题跟踪闭环及处理</li>
-          <li>利用不同测试工具验证系统核心功能</li>
-          <li>调研开源测试工具，开展可用性验证并择优应用于平台，提高测试效率、拓宽测试工具选型</li>
+          <li>功能验证、前后台集成、回归、接口性能、权限与验收指标测试</li>
+          <li>HTHT：应急演练、资源中心、AI 助教核心功能与流程测试；禅道回归 240+</li>
+          <li>XT：竞赛系统与 CTF 核心流程测试，提单 180+、回归 150+；XT2.0 完整回归 50+</li>
+          <li>HB：演练平台功能/集成、接口性能、成果上报/审核/审计子系统测试，回归 330+</li>
+          <li>项目管理平台回归 50+；XGD 提单 85+；BZ 安全评估提单 20+；水科院 8 个威胁模拟对抗指标测试</li>
+          <li>使用禅道完成缺陷全生命周期：提单、复现描述、跟踪与回归关闭</li>
         </ul>
-        <div class="mod-tags"><span>用例设计</span><span>功能验证</span><span>缺陷定位</span><span>问题闭环</span><span>工具选型</span></div>
+        <div class="mod-tags"><span>用例设计</span><span>功能验证</span><span>集成测试</span><span>缺陷闭环</span></div>
       </article>
 
       <!-- 模块四 -->
@@ -1123,16 +1322,18 @@ body.present .back-top{right:24px;bottom:24px}
           <span class="mod-ico"><svg class="ico"><use href="#i-package"/></svg></span>
           <div>
             <div class="mod-idx-row"><span class="mod-idx">模块四</span></div>
-            <h3>项目验收与交付支撑</h3>
+            <h3>交付文档与验收支撑</h3>
           </div>
         </div>
         <ul class="mod-list">
-          <li>全力配合项目中后期的验收交付场景</li>
-          <li>配合项目管理、销售等同事开展工作</li>
-          <li>针对具备争议性的问题开展核心验证</li>
-          <li>深入参与测试报告（功能 + 指标）、验收报告、测试大纲、用户操作手册等重要交付文档输出</li>
+          <li>输出测试报告（功能 + 指标）、验收报告、测试大纲、操作手册等交付文档</li>
+          <li>GFKD：用户操作手册、验收测试报告（2025.10）；测试大纲与装备可信度过程记录（2025.11）</li>
+          <li>HTHT：测试细则、测试报告、测试大纲（2025.12，配合师傅）</li>
+          <li>HB：指标响应文件最终版（2026.04）；项目/前台红蓝成员操作手册与功能验证文档终版（2026.07）</li>
+          <li>水科院：操作手册、系统功能与新增指标测试报告、指标验证截图（2026.10，交付销售同事）</li>
+          <li>CQ 网络安防训练平台概要设计、详细设计说明书（2026.12，独立编写输出）</li>
         </ul>
-        <div class="mod-tags"><span>验收验证</span><span>跨部门协作</span><span>交付文档</span></div>
+        <div class="mod-tags"><span>交付文档</span><span>验收支撑</span><span>跨部门配合</span></div>
       </article>
 
       <!-- 模块五 -->
@@ -1145,13 +1346,14 @@ body.present .back-top{right:24px;bottom:24px}
           </div>
         </div>
         <ul class="mod-list">
-          <li>配合师傅深入探索 AI 大模型在测试质量与效率场景中的应用</li>
-          <li>参与 AI 自动化测试平台的开发，尝试搭建智能化测试体系</li>
-          <li>实践基于 AI 大模型的需求解析、测试用例自动化生成、测试数据智能化构造、AI 测试报告自动化输出等场景</li>
-          <li>结合 AI 整理开源测试 Skills（QA_SKILLS）</li>
-          <li>学习测试 Agent-MCP 协议调用等新实现</li>
+          <li>2026.05 codex 等多 Agent 框架介入 UI 自动化测试尝试，调整 prompt 与 QA-TEST skill 并输出反馈</li>
+          <li>2026.08 产出 Web 自动化测试 Skill（Playwright + Cypress），开展测试优化选型，收集开源工具/MCP</li>
+          <li>2026.09 落地 qa-skills（11 个独立技能 + 共享知识库 + 类型决策矩阵），copilot agent 验证测试通过</li>
+          <li>2026.12 参与 AI 自动化测试平台：基本需求沟通、DEMO 熟悉、部署维护平台技术调研、确定研发方向</li>
+          <li>学习测试 Agent-MCP 协议调用；了解需求解析、用例生成、数据构造、报告输出等场景</li>
+          <li>与浩哥、军爷分享自动化测试 Skill；初版部署能力文档与师傅分享</li>
         </ul>
-        <div class="mod-tags"><span>AI 大模型</span><span>自动化测试</span><span>测试 Skills</span><span>Agent-MCP</span></div>
+        <div class="mod-tags"><span>测试 Skills</span><span>多 Agent 尝试</span><span>AI 平台需求</span></div>
       </article>
 
       <!-- 模块六 -->
@@ -1160,18 +1362,18 @@ body.present .back-top{right:24px;bottom:24px}
           <span class="mod-ico"><svg class="ico"><use href="#i-net"/></svg></span>
           <div>
             <div class="mod-idx-row"><span class="mod-idx">模块六</span></div>
-            <h3>网络与靶场底层技能拓展</h3>
+            <h3>靶场网络与虚拟化技能</h3>
           </div>
         </div>
         <ul class="mod-list">
-          <li>日常工作中接触靶场网络技能相关知识</li>
-          <li>学习服务器内网配置</li>
-          <li>学习靶场桥接网络、NAT 网络、主机网络</li>
-          <li>学习靶场虚拟机网络接入与系统镜像</li>
-          <li>学习二层、三层交换等相关知识</li>
-          <li>持续拓宽技能储备，提升自身综合技术价值</li>
+          <li>2025.11 服务器网络配置、IP 配置学习及实际应用</li>
+          <li>2026.09 服务器重置 Debian 12 安装及网络配置</li>
+          <li>2026.11 靶场虚拟化服务总结及后续部署笔记整理输出</li>
+          <li>2026.12 靶场新网络服务更新和测试验证；203 麒麟原生部署及维护</li>
+          <li>学习服务器内网配置、靶场桥接网络、NAT 网络、主机及虚拟机网络接入、虚拟化功能实现</li>
+          <li>2026.10 参与内部攻防演练红队任务执行及攻防接触学习</li>
         </ul>
-        <div class="mod-tags"><span>服务器网络</span><span>虚拟化网络</span><span>靶场环境</span><span>二三层交换</span></div>
+        <div class="mod-tags"><span>服务器网络</span><span>虚拟化</span><span>靶场环境</span></div>
       </article>
     </div>
   </div>
@@ -1181,9 +1383,9 @@ body.present .back-top{right:24px;bottom:24px}
 <section class="section" id="capability">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <div class="sec-index"><span class="sec-num">04</span><span class="sec-kicker">CAPABILITY MAP</span><span class="sec-bar"></span></div>
+      <div class="sec-index"><span class="sec-num">05</span><span class="sec-kicker">CAPABILITY MAP</span><span class="sec-bar"></span></div>
       <h2 class="sec-title">个人综合能力结构</h2>
-      <p class="sec-sub">将六项工作职能进一步提炼为六个能力维度：以软件测试与质量保障为本职核心，向环境部署、验收交付、AI 测试探索与网络底层技术多向延伸，形成多维度协同的综合工作能力。</p>
+      <p class="sec-sub">六个能力维度与前述六项职能一一对应，均以文档中的实际工作为依据；不设分值，不做能力评分。</p>
     </div>
 
     <div class="cap-layout">
@@ -1200,11 +1402,11 @@ body.present .back-top{right:24px;bottom:24px}
         </div>
         <div class="cap-node" style="left:50%;top:9.17%">
           <span class="cap-dot"><svg class="ico"><use href="#i-doc"/></svg></span>
-          <span class="cap-name">需求理解与文档协作</span>
+          <span class="cap-name">需求与文档协作</span>
         </div>
         <div class="cap-node" style="left:85.35%;top:29.58%">
           <span class="cap-dot"><svg class="ico"><use href="#i-server"/></svg></span>
-          <span class="cap-name">环境部署与维护</span>
+          <span class="cap-name">部署与网络配置</span>
         </div>
         <div class="cap-node" style="left:85.35%;top:70.42%">
           <span class="cap-dot"><svg class="ico"><use href="#i-shield"/></svg></span>
@@ -1212,15 +1414,15 @@ body.present .back-top{right:24px;bottom:24px}
         </div>
         <div class="cap-node" style="left:50%;top:90.83%">
           <span class="cap-dot"><svg class="ico"><use href="#i-package"/></svg></span>
-          <span class="cap-name">验收与交付支撑</span>
+          <span class="cap-name">交付与验收支撑</span>
         </div>
         <div class="cap-node" style="left:14.65%;top:70.42%">
           <span class="cap-dot"><svg class="ico"><use href="#i-ai"/></svg></span>
-          <span class="cap-name">AI 测试与智能化探索</span>
+          <span class="cap-name">AI 测试实践探索</span>
         </div>
         <div class="cap-node" style="left:14.65%;top:29.58%">
           <span class="cap-dot"><svg class="ico"><use href="#i-net"/></svg></span>
-          <span class="cap-name">网络基础与靶场环境</span>
+          <span class="cap-name">靶场网络与虚拟化</span>
         </div>
       </div>
 
@@ -1230,45 +1432,45 @@ body.present .back-top{right:24px;bottom:24px}
           <span class="cap-num">01</span>
           <div>
             <h4>需求理解与文档协作能力</h4>
-            <p>从需求评审阶段切入项目，熟悉需求与设计支撑文档，参与全周期及测试相关文档输出。</p>
+            <p>从需求评审阶段切入，熟悉需求文档，配合概要设计、详细设计支撑文档；独立完成 CQ 平台概要设计、详细设计说明书。</p>
           </div>
         </div>
         <div class="cap-row" data-reveal style="--d:60ms">
           <span class="cap-num">02</span>
           <div>
-            <h4>测试环境部署与维护能力</h4>
-            <p>面向不同平台与开发人员并行部署测试执行环境，维护测试服务器及平台，配合资产管理工作。</p>
+            <h4>部署与网络配置能力</h4>
+            <p>完成 CentOS 7 / Debian 12 安装、Python 3.9 与 MySQL 8 部署、201 测试与正式环境、XGD 201 环境、9 台服务器格式化、HB VPN/探针、LX 220、203 麒麟部署；掌握服务器 IP 与网络配置。</p>
           </div>
         </div>
         <div class="cap-row" data-reveal style="--d:120ms">
           <span class="cap-num">03</span>
           <div>
             <h4>软件测试与质量保障能力</h4>
-            <p>测试用例设计、全量测试执行、缺陷定位分析与规范化跟踪闭环，并开展测试工具验证与选型。</p>
+            <p>功能、集成、回归、接口性能、权限与验收指标测试；XT 提单 180+、回归 150+，HB 回归 240+/330+，XGD 提单 85+，安全实训完整回归 50+；禅道完成缺陷全生命周期闭环。</p>
           </div>
         </div>
         <div class="cap-row" data-reveal style="--d:180ms">
           <span class="cap-num">04</span>
           <div>
-            <h4>项目验收与交付支撑能力</h4>
-            <p>配合项目管理、销售等同事完成验收验证与争议问题核验，输出测试报告、验收报告等交付文档。</p>
+            <h4>交付与验收支撑能力</h4>
+            <p>输出 GFKD、HTHT、HB、水科院、CQ 等项目的测试报告、验收报告、操作手册、指标响应文件与设计说明书，并配合销售同事完成文档交付。</p>
           </div>
         </div>
         <div class="cap-row" data-reveal style="--d:240ms">
           <span class="cap-num">05</span>
           <div>
-            <h4>AI 测试应用与智能化探索能力</h4>
-            <p>配合师傅探索 AI 大模型在测试中的应用，参与 AI 自动化测试平台开发。</p>
+            <h4>AI 测试实践与探索能力</h4>
+            <p>多 Agent 框架 UI 自动化尝试、Web 自动化测试 Skill、qa-skills 11 个技能；参与 AI 自动化测试平台需求沟通、DEMO 熟悉与部署维护技术调研。</p>
           </div>
         </div>
         <div class="cap-row" data-reveal style="--d:300ms">
           <span class="cap-num">06</span>
           <div>
-            <h4>网络基础与靶场环境技术能力</h4>
-            <p>学习服务器内网配置、虚拟化网络、靶场环境与二三层交换等知识，持续拓宽底层技术储备。</p>
+            <h4>靶场网络与虚拟化能力</h4>
+            <p>服务器内网与 IP 配置、桥接/NAT/主机网络、虚拟机网络接入、虚拟化服务总结；完成 Debian 12 网络配置与 203 靶场新网络服务更新验证。</p>
           </div>
         </div>
-        <p class="cap-note" data-reveal>六个维度相互协同，共同支撑项目全周期工作，体现的不是单一的软件测试执行能力，而是「测试本职 + 项目支撑 + AI 拓展」的综合能力结构。</p>
+        <p class="cap-note" data-reveal>六个维度均对应文档中的实际工作项，用于说明能力覆盖范围；不设分值、不做排名，也不代表能力已全部成熟。</p>
       </div>
     </div>
   </div>
@@ -1278,9 +1480,9 @@ body.present .back-top{right:24px;bottom:24px}
 <section class="section" id="ai">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <div class="sec-index"><span class="sec-num">05</span><span class="sec-kicker">AI PRACTICE</span><span class="sec-bar"></span></div>
+      <div class="sec-index"><span class="sec-num">06</span><span class="sec-kicker">AI PRACTICE</span><span class="sec-bar"></span></div>
       <h2 class="sec-title">AI 测试实践专题</h2>
-      <p class="sec-sub">配合师傅探索 AI 大模型在测试质量与效率场景中的应用，围绕测试工作链路尝试多个 AI 实践场景，并持续学习相关新技术方向。</p>
+      <p class="sec-sub">配合师傅了解 AI 大模型在测试质量与效率场景中的应用，围绕测试链路开展尝试；相关实践仍处于探索与尝试阶段。</p>
     </div>
 
     <div class="ai-panel" data-reveal>
@@ -1289,7 +1491,7 @@ body.present .back-top{right:24px;bottom:24px}
         <div>
           <div class="ai-col-head">
             <h3>AI 测试应用场景流程</h3>
-            <span class="ai-chip">原文提及的实践场景</span>
+            <span class="ai-chip">文档提及的实践场景</span>
           </div>
           <div class="ai-flow">
             <div class="ai-step">
@@ -1348,38 +1550,38 @@ body.present .back-top{right:24px;bottom:24px}
           </div>
           <div class="ai-explore">
             <div class="ai-item">
-              <span class="ai-item-ico"><svg class="ico"><use href="#i-ai"/></svg></span>
-              <div>
-                <h4>AI 大模型测试应用探索</h4>
-                <p>配合师傅深入探索 AI 大模型在测试质量与效率场景中的应用。</p>
-              </div>
-            </div>
-            <div class="ai-item">
               <span class="ai-item-ico"><svg class="ico"><use href="#i-monitor"/></svg></span>
               <div>
-                <h4>AI 自动化测试平台开发</h4>
-                <p>参与 AI 自动化测试平台的开发工作。</p>
-              </div>
-            </div>
-            <div class="ai-item">
-              <span class="ai-item-ico"><svg class="ico"><use href="#i-book"/></svg></span>
-              <div>
-                <h4>QA_SKILLS 开源测试技能整理</h4>
-                <p>结合 AI 整理开源的测试 Skills（QA_SKILLS）。</p>
+                <h4>AI 自动化测试平台（2026.12）</h4>
+                <p>参与基本需求沟通、DEMO 实现熟悉及后期规划，开展部署维护平台技术调研与初代需求沟通，确定研发方向。</p>
               </div>
             </div>
             <div class="ai-item">
               <span class="ai-item-ico"><svg class="ico"><use href="#i-agent"/></svg></span>
               <div>
-                <h4>Agent-MCP 协议调用学习</h4>
-                <p>学习测试 Agent-MCP 协议调用等新实现方式。</p>
+                <h4>多 Agent 框架 UI 自动化尝试（2026.05）</h4>
+                <p>使用 codex 等多 Agent 框架介入 UI 自动化测试尝试，调整优化测试 prompt 与 QA-TEST skill 并输出反馈。</p>
+              </div>
+            </div>
+            <div class="ai-item">
+              <span class="ai-item-ico"><svg class="ico"><use href="#i-ai"/></svg></span>
+              <div>
+                <h4>Web 自动化测试 Skill（2026.08）</h4>
+                <p>产出 Playwright + Cypress Web 自动化测试 Skill（AUTOTest_skills.md、AUTOTest_边界+基线.txt），开展测试优化选型。</p>
+              </div>
+            </div>
+            <div class="ai-item">
+              <span class="ai-item-ico"><svg class="ico"><use href="#i-book"/></svg></span>
+              <div>
+                <h4>qa-skills 测试技能框架（2026.09）</h4>
+                <p>部署 11 个独立技能 + 共享知识库 + 类型决策矩阵；终端 copilot agent 验证测试通过；输出初版部署能力文档。</p>
               </div>
             </div>
             <div class="ai-item">
               <span class="ai-item-ico"><svg class="ico"><use href="#i-layers"/></svg></span>
               <div>
-                <h4>智能化测试体系建设探索</h4>
-                <p>尝试搭建智能化测试体系，目前处于探索与尝试阶段。</p>
+                <h4>Agent-MCP 协议调用学习</h4>
+                <p>学习测试 Agent-MCP 协议调用等新实现方式。</p>
               </div>
             </div>
           </div>
@@ -1394,9 +1596,9 @@ body.present .back-top{right:24px;bottom:24px}
 <section class="section" id="career">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <div class="sec-index"><span class="sec-num">06</span><span class="sec-kicker">CAREER PLAN</span><span class="sec-bar"></span></div>
+      <div class="sec-index"><span class="sec-num">07</span><span class="sec-kicker">CAREER PLAN</span><span class="sec-bar"></span></div>
       <h2 class="sec-title">未来职业发展规划</h2>
-      <p class="sec-sub">以做好本职软件测试工作为基础，围绕「近期能力强化 → 项目独立支撑 → AI 技术深化」的成长路线，明确三个重点发展方向。</p>
+      <p class="sec-sub">以做好本职软件测试工作为基底，围绕「近期能力强化 → 项目独立支撑 → AI 技术深化」的成长路线，明确三个重点发展方向。</p>
     </div>
 
     <div class="plan-ribbon" data-reveal>
@@ -1417,18 +1619,18 @@ body.present .back-top{right:24px;bottom:24px}
           </div>
           <span class="plan-ico"><svg class="ico"><use href="#i-target"/></svg></span>
         </div>
-        <h3>深耕项目全流程，提升独立支撑能力</h3>
+        <h3>深耕项目全流程，具备独立支撑能力</h3>
         <ul class="plan-list">
-          <li>以做好本职软件测试工作为基础</li>
-          <li>未来计划全力投入负责项目的中后期</li>
-          <li>深入参与<b>测试、部署、交付、维护</b>整个工作流</li>
-          <li>增加甲方及客户现场场景的接触机会</li>
+          <li>以做好本职软件测试工作为基底</li>
+          <li>未来计划全力投入负责项目的<b>中后期</b></li>
+          <li>深入参与<b>测试 + 部署 + 交付 + 维护</b>整个工作流</li>
+          <li>多接触甲方等客户现场场景</li>
           <li>丰富项目实操履历，提高交流意识及表达能力</li>
-          <li>深入掌握核心项目，做到完全掌握并具备独立支撑能力</li>
+          <li>深挖吃透创研核心项目，做到完全掌握并具备独立支撑能力</li>
         </ul>
         <div class="plan-goal">
           <span>核心目标</span>
-          <p>从测试执行参与者，逐步向具备项目全流程支撑能力的综合型技术人员发展。</p>
+          <p>从测试执行逐步过渡到项目全流程独立支撑。</p>
         </div>
       </article>
 
@@ -1441,16 +1643,16 @@ body.present .back-top{right:24px;bottom:24px}
           </div>
           <span class="plan-ico"><svg class="ico"><use href="#i-net"/></svg></span>
         </div>
-        <h3>加强靶场底层业务与现场维护能力</h3>
+        <h3>吃透靶场底层业务，提升现场应变能力</h3>
         <ul class="plan-list">
           <li>向师傅请教自身技能欠缺的地方</li>
-          <li>深入掌握靶场底层实际业务应用</li>
+          <li>吃透靶场底层的实际业务应用</li>
           <li>协助师傅参与项目外出所需的维护工作</li>
-          <li>增加现场问题处理与应变能力</li>
+          <li>增加现场应变能力</li>
         </ul>
         <div class="plan-goal">
           <span>核心目标</span>
-          <p>加强靶场底层业务理解，提升项目现场维护及问题应变能力。</p>
+          <p>补齐靶场底层业务与项目现场支撑的短板。</p>
         </div>
       </article>
 
@@ -1463,18 +1665,18 @@ body.present .back-top{right:24px;bottom:24px}
           </div>
           <span class="plan-ico"><svg class="ico"><use href="#i-ai"/></svg></span>
         </div>
-        <h3>持续深化 AI 实际应用能力</h3>
+        <h3>深化 AI 实际应用，服务测试效率提升</h3>
         <ul class="plan-list">
-          <li>持续学习 AI 实际应用能力</li>
-          <li>深入学习和调研适合的 Agent 框架，择优选用</li>
+          <li>持续加强学习 AI 实际应用能力</li>
+          <li>深入调研并择优选用适合的 Agent 框架</li>
           <li>学习搭建自身的 AI 工作流产品</li>
-          <li>加强 AI 测试平台的实际应用能力</li>
-          <li>尝试搭建测试团队 AI 知识库，通过检索、调用成型的可复用资料为测试工作提供支持</li>
-          <li>从测试层面提升工作效率，优化整个项目研发周期</li>
+          <li>加强测试团队 AI 测试平台产品能力的实际应用</li>
+          <li>尝试搭建测试团队 AI 知识库，检索并调用成型的可复用资料</li>
+          <li>从测试层面提高效率，优化整个项目研发周期</li>
         </ul>
         <div class="plan-goal">
           <span>核心目标</span>
-          <p>探索 AI 在测试团队中的实际应用，逐步推动测试知识复用和测试工作效率提升。</p>
+          <p>让 AI 在测试工作中落地为可复用的效率工具。</p>
         </div>
       </article>
     </div>
@@ -1485,7 +1687,7 @@ body.present .back-top{right:24px;bottom:24px}
 <section class="section" id="growth">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <div class="sec-index"><span class="sec-num">07</span><span class="sec-kicker">GROWTH PATH</span><span class="sec-bar"></span>
+      <div class="sec-index"><span class="sec-num">08</span><span class="sec-kicker">GROWTH PATH</span><span class="sec-bar"></span>
         <!-- <span class="sec-hint"><svg class="ico"><use href="#i-click"/></svg>点击阶段可切换重点</span> -->
       </div>
       <h2 class="sec-title">职业成长路线总结</h2>
@@ -1500,15 +1702,15 @@ body.present .back-top{right:24px;bottom:24px}
           <span class="road-dot" aria-hidden="true"></span>
           <span class="road-phase">第一阶段</span>
           <span class="road-title">夯实本职能力</span>
-          <span class="road-desc">软件测试基本功、需求理解、测试用例设计、缺陷分析。</span>
+          <span class="road-desc">软件测试基本功、需求理解、测试用例设计、缺陷分析与闭环。</span>
           <span class="road-layer">本职工作能力</span>
         </button>
         <button class="road-item" type="button" aria-pressed="false"
-          data-caption="当前重点：拓宽项目能力 —— 环境部署、服务器维护、靶场底层业务、项目验收与交付。">
+          data-caption="当前重点：拓宽项目能力 —— 环境部署、服务器与网络配置、靶场平台部署、交付文档输出。">
           <span class="road-dot" aria-hidden="true"></span>
           <span class="road-phase">第二阶段</span>
           <span class="road-title">拓宽项目能力</span>
-          <span class="road-desc">环境部署、服务器维护、靶场底层业务、项目验收与交付。</span>
+          <span class="road-desc">环境部署、服务器与网络配置、靶场平台部署、交付文档输出。</span>
           <span class="road-layer">项目综合支撑能力</span>
         </button>
         <button class="road-item" type="button" aria-pressed="false"
@@ -1520,11 +1722,11 @@ body.present .back-top{right:24px;bottom:24px}
           <span class="road-layer">项目综合支撑能力</span>
         </button>
         <button class="road-item" type="button" aria-pressed="false"
-          data-caption="当前重点：深化 AI 测试能力 —— Agent 框架、AI 工作流、AI 测试平台、测试团队知识库。">
+          data-caption="当前重点：深化 AI 测试能力 —— Agent 框架、AI 工作流、AI 测试平台应用、测试团队知识库。">
           <span class="road-dot" aria-hidden="true"></span>
           <span class="road-phase">第四阶段</span>
           <span class="road-title">深化 AI 测试能力</span>
-          <span class="road-desc">Agent 框架、AI 工作流、AI 测试平台、测试团队知识库。</span>
+          <span class="road-desc">Agent 框架、AI 工作流、AI 测试平台应用、测试团队知识库。</span>
           <span class="road-layer">AI 技术拓展能力</span>
         </button>
       </div>
@@ -1546,10 +1748,10 @@ body.present .back-top{right:24px;bottom:24px}
     <section class="closing" aria-label="汇报结束语" data-reveal>
       <span class="closing-eyebrow">汇报总结</span>
       <h2>立足测试本职，拓展项目能力，探索 AI 赋能。</h2>
-      <p class="closing-text">以软件测试质量保障为基础，以项目全流程支撑能力为发展方向，以 AI 技术在测试领域的实际应用为持续探索目标，不断拓宽技术边界，提升综合项目支撑能力。</p>
+      <p class="closing-text">以软件测试为基底，把环境部署与交付文档做扎实，把 AI 测试实践持续推进。</p>
       <div class="closing-pillars">
         <span class="pillar"><svg class="ico"><use href="#i-shield"/></svg>软件测试质量保障</span>
-        <span class="pillar"><svg class="ico"><use href="#i-layers"/></svg>项目全流程支撑</span>
+        <span class="pillar"><svg class="ico"><use href="#i-layers"/></svg>部署与交付支撑</span>
         <span class="pillar"><svg class="ico"><use href="#i-ai"/></svg>AI 实际应用探索</span>
       </div>
       <div class="closing-foot">
