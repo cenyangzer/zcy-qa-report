@@ -487,6 +487,13 @@ html:not(.js) .sec-hint{display:none}
 .ribbon-step:nth-child(5) i{background:linear-gradient(135deg,#69B1FF,#4096FF)}
 .ribbon-arrow{display:grid;place-items:center;color:#8FBFFF}
 .ribbon-arrow svg{width:18px;height:18px}
+.plan-time{
+  display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+  height:30px;padding:0 12px;margin-bottom:14px;border-radius:9px;
+  font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  color:var(--primary-deep);background:var(--primary-050);border:1px solid #D3E5FF;
+}
+.plan-time::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px rgba(22,119,255,.14)}
 .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .plan-card{
   position:relative;display:flex;flex-direction:column;overflow:hidden;
@@ -850,6 +857,7 @@ body.present .back-top{right:24px;bottom:24px}
   .plan-ico svg{width:18px;height:18px}
   .plan-badge{height:22px;padding:0 10px;font-size:10px}
   .plan-card h3{font-size:14px;margin-bottom:8px}
+  .plan-time{height:22px;padding:0 8px;margin-bottom:8px;font-size:9.5px;border-radius:7px}
   .plan-list{gap:3px;margin-bottom:11px}
   .plan-list li{font-size:10.5px;line-height:1.6}
   .plan-list li::before{top:6px;width:4px;height:4px}
@@ -1545,35 +1553,35 @@ body.present .back-top{right:24px;bottom:24px}
         <!-- 右：AI 技术探索区域 -->
         <div>
           <div class="ai-col-head">
-            <h3>AI 技术探索方向</h3>
-            <span class="ai-chip is-warm">持续学习 · 尝试推进</span>
+            <h3>AI 测试实践记录</h3>
+            <span class="ai-chip is-warm">探索阶段 · 持续尝试</span>
           </div>
           <div class="ai-explore">
             <div class="ai-item">
               <span class="ai-item-ico"><svg class="ico"><use href="#i-monitor"/></svg></span>
               <div>
-                <h4>AI 自动化测试平台（2026.12）</h4>
+                <h4>AI 自动化测试平台</h4>
                 <p>参与基本需求沟通、DEMO 实现熟悉及后期规划，开展部署维护平台技术调研与初代需求沟通，确定研发方向。</p>
               </div>
             </div>
             <div class="ai-item">
               <span class="ai-item-ico"><svg class="ico"><use href="#i-agent"/></svg></span>
               <div>
-                <h4>多 Agent 框架 UI 自动化尝试（2026.05）</h4>
+                <h4>多 Agent 框架 UI 自动化尝试</h4>
                 <p>使用 codex 等多 Agent 框架介入 UI 自动化测试尝试，调整优化测试 prompt 与 QA-TEST skill 并输出反馈。</p>
               </div>
             </div>
             <div class="ai-item">
               <span class="ai-item-ico"><svg class="ico"><use href="#i-ai"/></svg></span>
               <div>
-                <h4>Web 自动化测试 Skill（2026.08）</h4>
+                <h4>Web 自动化测试 Skill</h4>
                 <p>产出 Playwright + Cypress Web 自动化测试 Skill（AUTOTest_skills.md、AUTOTest_边界+基线.txt），开展测试优化选型。</p>
               </div>
             </div>
             <div class="ai-item">
               <span class="ai-item-ico"><svg class="ico"><use href="#i-book"/></svg></span>
               <div>
-                <h4>qa-skills 测试技能框架（2026.09）</h4>
+                <h4>qa-skills 测试技能框架</h4>
                 <p>部署 11 个独立技能 + 共享知识库 + 类型决策矩阵；终端 copilot agent 验证测试通过；输出初版部署能力文档。</p>
               </div>
             </div>
@@ -1598,15 +1606,15 @@ body.present .back-top{right:24px;bottom:24px}
     <div class="sec-head" data-reveal>
       <div class="sec-index"><span class="sec-num">07</span><span class="sec-kicker">CAREER PLAN</span><span class="sec-bar"></span></div>
       <h2 class="sec-title">未来职业发展规划</h2>
-      <p class="sec-sub">以做好本职软件测试工作为基底，围绕「近期能力强化 → 项目独立支撑 → AI 技术深化」的成长路线，明确三个重点发展方向。</p>
+      <p class="sec-sub">以做好本职软件测试工作为基底，围绕「近期能力强化 → 项目独立支撑 → AI 技术深化」的成长路线，明确三个重点发展方向及完成时间：半年之内、半年以内、一年以内。</p>
     </div>
 
     <div class="plan-ribbon" data-reveal>
-      <span class="ribbon-step"><i>1</i>近期能力强化</span>
+      <span class="ribbon-step"><i>1</i>半年之内 · 靶场底层业务</span>
       <span class="ribbon-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span>
-      <span class="ribbon-step"><i>2</i>项目独立支撑</span>
+      <span class="ribbon-step"><i>2</i>半年以内 · AI 实际应用</span>
       <span class="ribbon-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"/></svg></span>
-      <span class="ribbon-step"><i>3</i>AI 技术深化</span>
+      <span class="ribbon-step"><i>3</i>一年以内 · 项目全流程支撑</span>
     </div>
 
     <div class="plan-grid">
@@ -1620,17 +1628,18 @@ body.present .back-top{right:24px;bottom:24px}
           <span class="plan-ico"><svg class="ico"><use href="#i-target"/></svg></span>
         </div>
         <h3>深耕项目全流程，具备独立支撑能力</h3>
+        <div class="plan-time">时间目标：一年以内</div>
         <ul class="plan-list">
-          <li>以做好本职软件测试工作为基底</li>
-          <li>未来计划全力投入负责项目的<b>中后期</b></li>
-          <li>深入参与<b>测试 + 部署 + 交付 + 维护</b>整个工作流</li>
+          <li>时时刻刻做好本职软件测试工作为基底</li>
+          <li>未来计划持续全力投入项目的<b>中后期实际工作</b></li>
+          <li>以<b>测试 + 部署 + 交付 + 维护</b>的整个工作流开展工作</li>
           <li>多接触甲方等客户现场场景</li>
           <li>丰富项目实操履历，提高交流意识及表达能力</li>
           <li>深挖吃透创研核心项目，做到完全掌握并具备独立支撑能力</li>
         </ul>
         <div class="plan-goal">
           <span>核心目标</span>
-          <p>从测试执行逐步过渡到项目全流程独立支撑。</p>
+          <p>一年以内做到完全掌握核心项目，并具备独立支撑能力。</p>
         </div>
       </article>
 
@@ -1644,15 +1653,16 @@ body.present .back-top{right:24px;bottom:24px}
           <span class="plan-ico"><svg class="ico"><use href="#i-net"/></svg></span>
         </div>
         <h3>吃透靶场底层业务，提升现场应变能力</h3>
+        <div class="plan-time">时间目标：半年之内</div>
         <ul class="plan-list">
           <li>向师傅请教自身技能欠缺的地方</li>
-          <li>吃透靶场底层的实际业务应用</li>
+          <li>完全掌握靶场底层的实际业务应用</li>
           <li>协助师傅参与项目外出所需的维护工作</li>
           <li>增加现场应变能力</li>
         </ul>
         <div class="plan-goal">
           <span>核心目标</span>
-          <p>补齐靶场底层业务与项目现场支撑的短板。</p>
+          <p>半年之内补齐靶场底层业务与现场支撑短板。</p>
         </div>
       </article>
 
@@ -1666,17 +1676,18 @@ body.present .back-top{right:24px;bottom:24px}
           <span class="plan-ico"><svg class="ico"><use href="#i-ai"/></svg></span>
         </div>
         <h3>深化 AI 实际应用，服务测试效率提升</h3>
+        <div class="plan-time">时间目标：半年以内</div>
         <ul class="plan-list">
           <li>持续加强学习 AI 实际应用能力</li>
-          <li>深入调研并择优选用适合的 Agent 框架</li>
+          <li>深入学习调研并择优选用适合的 Agent 框架</li>
           <li>学习搭建自身的 AI 工作流产品</li>
-          <li>加强测试团队 AI 测试平台产品能力的实际应用</li>
+          <li>针对测试团队 AI 测试平台，加强产品能力的实际应用</li>
           <li>尝试搭建测试团队 AI 知识库，检索并调用成型的可复用资料</li>
           <li>从测试层面提高效率，优化整个项目研发周期</li>
         </ul>
         <div class="plan-goal">
           <span>核心目标</span>
-          <p>让 AI 在测试工作中落地为可复用的效率工具。</p>
+          <p>半年以内让 AI 在测试工作中落地为可复用的效率工具。</p>
         </div>
       </article>
     </div>
